@@ -1,0 +1,327 @@
+{
+  "name": "Triage inbound leads with AI and route to Telegram",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "description": "Validates inbound webhook leads, classifies priority via OpenAI with structured output, notifies Telegram on hot leads, and returns 400/502 error contracts.",
+  "nodes": [
+    {
+      "id": "5cae386b-ace1-4561-ad00-8ae793457784",
+      "name": "Receive Inbound Lead",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [0, 192],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "inbound-lead",
+        "authentication": "none",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "e40ec00c-d766-4930-84af-d29a63033adf"
+    },
+    {
+      "id": "a741ccee-b69d-440d-9174-272cefb6b1f8",
+      "name": "Validate Lead Payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [272, 320],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "val-res",
+              "name": "result",
+              "value": "={{ (() => {\n  const body = $json.body || {};\n  const errors = [];\n  const REQUIRED_SCHEMA = {\n    type: \"object\",\n    properties: {\n      name: { type: \"string\", minLength: 1, description: \"Lead full name\" },\n      contact: { type: \"string\", minLength: 3, description: \"Phone number, email, or handle\" },\n      message: { type: \"string\", minLength: 5, description: \"Inquiry text or transcript\" },\n      source: { type: \"string\", enum: [\"web_form\", \"missed_call_sms\", \"telegram\", \"marketplace\"], description: \"Lead acquisition channel\" }\n    },\n    required: [\"name\", \"contact\", \"message\", \"source\"],\n    additionalProperties: false\n  };\n  if (!(\"name\" in body)) errors.push({ p: \"name\", m: \"Missing required field name\", d: \"Lead full name\" });\n  else if (typeof body.name !== \"string\" || body.name.trim().length < 1) errors.push({ p: \"name\", m: \"Must be a non-empty string\", d: \"Lead full name\" });\n  if (!(\"contact\" in body)) errors.push({ p: \"contact\", m: \"Missing required field contact\", d: \"Phone number, email, or handle\" });\n  else if (typeof body.contact !== \"string\" || body.contact.trim().length < 3) errors.push({ p: \"contact\", m: \"Must be at least 3 characters\", d: \"Phone number, email, or handle\" });\n  if (!(\"message\" in body)) errors.push({ p: \"message\", m: \"Missing required field message\", d: \"Inquiry text or transcript\" });\n  else if (typeof body.message !== \"string\" || body.message.trim().length < 5) errors.push({ p: \"message\", m: \"Must be at least 5 characters\", d: \"Inquiry text or transcript\" });\n  if (!(\"source\" in body)) errors.push({ p: \"source\", m: \"Missing required field source\", d: \"Lead acquisition channel\" });\n  else if ([\"web_form\", \"missed_call_sms\", \"telegram\", \"marketplace\"].indexOf(body.source) === -1) errors.push({ p: \"source\", m: \"Must be one of: web_form, missed_call_sms, telegram, marketplace\", d: \"Lead acquisition channel\" });\n  if (errors.length === 0) return { valid: true, validationError: null, details: {}, requiredSchema: REQUIRED_SCHEMA };\n  const lines = errors.map(function (e) { return \"- \" + e.p + \": \" + e.m; });\n  const details = {};\n  for (let i = 0; i < errors.length; i++) {\n    const e = errors[i];\n    if (!(e.p in details)) details[e.p] = e.m;\n  }\n  return { valid: false, validationError: \"Validation failed (\" + errors.length + \"): \" + lines.join(\"; \"), details: details, requiredSchema: REQUIRED_SCHEMA };\n})() }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ce7507c0-6f83-4ab5-a5b2-c6964f1bcb1f",
+      "name": "If Payload Valid",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [496, 320],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "check-valid",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ $(\"Validate Lead Payload\").item.json.result.valid }}",
+              "rightValue": false
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "aa416306-1b0d-42d7-a28e-8488a40dc41c",
+      "name": "Score Lead with AI",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [832, 224],
+      "parameters": {
+        "promptType": "define",
+        "text": "=Lead Name: {{ $(\"Receive Inbound Lead\").item.json.body.name }}\nContact: {{ $(\"Receive Inbound Lead\").item.json.body.contact }}\nSource: {{ $(\"Receive Inbound Lead\").item.json.body.source }}\nMessage: {{ $(\"Receive Inbound Lead\").item.json.body.message }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You qualify inbound B2B and local-service leads. Classify priority as hot only when the lead states a clear purchase, quote, or urgent booking need with concrete details. Keep summary under 25 words and write a concise first reply without inventing prices or availability."
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "96f6ef6d-4b17-4532-8721-c805dda0a818",
+      "name": "OpenAI Triage Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [800, 448],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0.1
+        }
+      }
+    },
+    {
+      "id": "0e0c595e-c27c-4500-aa04-c7176fcd0787",
+      "name": "Parse Lead Classification",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [928, 448],
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\"type\":\"object\",\"properties\":{\"priority\":{\"type\":\"string\",\"enum\":[\"hot\",\"warm\",\"cold\"]},\"intent\":{\"type\":\"string\",\"enum\":[\"quote_request\",\"booking\",\"support\",\"spam\"]},\"summary\":{\"type\":\"string\"},\"suggestedReply\":{\"type\":\"string\"}},\"required\":[\"priority\",\"intent\",\"summary\",\"suggestedReply\"]}",
+        "autoFix": true,
+        "customizeRetryPrompt": false
+      }
+    },
+    {
+      "id": "41da3bb6-af1d-43bf-805a-82b2f3096758",
+      "name": "OpenAI Schema Fixer",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [1008, 656],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0
+        }
+      }
+    },
+    {
+      "id": "b77b91e8-5faf-436e-b78a-f0d405b97d9c",
+      "name": "Route by Priority",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [1328, 160],
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "renameOutput": true,
+              "outputKey": "hot",
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $(\"Score Lead with AI\").item.json.output.priority }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "hot"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "warm",
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $(\"Score Lead with AI\").item.json.output.priority }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "warm"
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "cold_or_other"
+        }
+      }
+    },
+    {
+      "id": "c5233da5-df9d-4118-aca6-dd4da86f56f3",
+      "name": "Notify Sales in Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1552, 128],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "<__PLACEHOLDER_VALUE__Sales team Telegram chat ID__>",
+        "text": "=HOT LEAD ({{ $(\"Receive Inbound Lead\").item.json.body.source }})\nName: {{ $(\"Receive Inbound Lead\").item.json.body.name }}\nContact: {{ $(\"Receive Inbound Lead\").item.json.body.contact }}\nIntent: {{ $(\"Score Lead with AI\").item.json.output.intent }}\nSummary: {{ $(\"Score Lead with AI\").item.json.output.summary }}\nDraft Reply: {{ $(\"Score Lead with AI\").item.json.output.suggestedReply }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "webhookId": "cc8dfe64-b2e8-4f56-9613-699df05d659a"
+    },
+    {
+      "id": "037baa33-762b-484b-9316-7afaffc43c56",
+      "name": "Return 200 Lead Result",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [1776, 128],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: \"processed\", priority: $(\"Score Lead with AI\").item.json.output.priority, intent: $(\"Score Lead with AI\").item.json.output.intent, summary: $(\"Score Lead with AI\").item.json.output.summary, suggestedReply: $(\"Score Lead with AI\").item.json.output.suggestedReply }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "963380c9-54d0-414c-b320-9c9d98ce8b19",
+      "name": "Return 502 Notify Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [1776, 320],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"error\": \"upstream_error\",\n  \"message\": \"Telegram sales notification failed\"\n}",
+        "options": {
+          "responseCode": 502
+        }
+      }
+    },
+    {
+      "id": "3a7e6829-68e5-49b8-afcf-c371ba31f0d0",
+      "name": "Return 502 AI Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [1440, 192],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"error\": \"upstream_error\",\n  \"message\": \"AI lead scoring service failed\"\n}",
+        "options": {
+          "responseCode": 502
+        }
+      }
+    },
+    {
+      "id": "cda04a38-7497-4405-819d-7d93dfe5686b",
+      "name": "Return 400 Validation Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [912, 288],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: \"validation_error\", message: $(\"Validate Lead Payload\").item.json.result.validationError, details: $(\"Validate Lead Payload\").item.json.result.details, request_schema: $(\"Validate Lead Payload\").item.json.result.requiredSchema }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receive Inbound Lead": {
+      "main": [[{ "node": "Validate Lead Payload", "type": "main", "index": 0 }]]
+    },
+    "Validate Lead Payload": {
+      "main": [[{ "node": "If Payload Valid", "type": "main", "index": 0 }]]
+    },
+    "If Payload Valid": {
+      "main": [
+        [{ "node": "Score Lead with AI", "type": "main", "index": 0 }],
+        [{ "node": "Return 400 Validation Error", "type": "main", "index": 0 }]
+      ]
+    },
+    "Score Lead with AI": {
+      "main": [
+        [{ "node": "Route by Priority", "type": "main", "index": 0 }],
+        [{ "node": "Return 502 AI Error", "type": "main", "index": 0 }]
+      ]
+    },
+    "OpenAI Triage Model": {
+      "ai_languageModel": [[{ "node": "Score Lead with AI", "type": "ai_languageModel", "index": 0 }]]
+    },
+    "Parse Lead Classification": {
+      "ai_outputParser": [[{ "node": "Score Lead with AI", "type": "ai_outputParser", "index": 0 }]]
+    },
+    "OpenAI Schema Fixer": {
+      "ai_languageModel": [[{ "node": "Parse Lead Classification", "type": "ai_languageModel", "index": 0 }]]
+    },
+    "Route by Priority": {
+      "main": [
+        [{ "node": "Notify Sales in Telegram", "type": "main", "index": 0 }],
+        [{ "node": "Return 200 Lead Result", "type": "main", "index": 0 }],
+        [{ "node": "Return 200 Lead Result", "type": "main", "index": 0 }]
+      ]
+    },
+    "Notify Sales in Telegram": {
+      "main": [
+        [{ "node": "Return 200 Lead Result", "type": "main", "index": 0 }],
+        [{ "node": "Return 502 Notify Error", "type": "main", "index": 0 }]
+      ]
+    }
+  }
+}

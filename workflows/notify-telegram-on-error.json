@@ -1,0 +1,45 @@
+{
+  "name": "Notify Telegram on workflow error",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "description": "Sends structured failure alerts to Telegram when an unattended workflow throws an unhandled error.",
+  "nodes": [
+    {
+      "id": "96ae43c1-24e2-4c87-9d39-36b232ed9540",
+      "name": "On Workflow Error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "parameters": {}
+    },
+    {
+      "id": "68dcb6ac-288e-4cb5-84dc-3b711be0cdbd",
+      "name": "Send Error Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [224, 0],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "<__PLACEHOLDER_VALUE__Telegram chat ID for workflow failure alerts__>",
+        "text": "=Workflow failed: {{ $(\"On Workflow Error\").item.json.workflow.name }}\nNode: {{ $(\"On Workflow Error\").item.json.execution.lastNodeExecuted }}\nError: {{ $(\"On Workflow Error\").item.json.execution.error.message }}\nTime: {{ DateTime.fromMillis($(\"On Workflow Error\").item.json.execution.error.timestamp).toISO() }}\nRun: {{ $(\"On Workflow Error\").item.json.execution.url }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "webhookId": "35554799-44cd-44bd-886b-b581d440f229"
+    }
+  ],
+  "connections": {
+    "On Workflow Error": {
+      "main": [[{ "node": "Send Error Alert", "type": "main", "index": 0 }]]
+    }
+  }
+}

@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>n8n Workflows &amp; Python Automation Portfolio</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      --bg-canvas: #0b0c10;
+      --bg-band: #101218;
+      --bg-surface: #171a22;
+      --bg-elevated: #202430;
+      --bg-code: #0e1016;
+      --border-subtle: #565e76;
+      --border-panel: #5f6882;
+      --border-control: #747e9a;
+      --accent-fill: #c41c29;
+      --accent-fill-hover: #d42230;
+      --accent-ink: #f7f8fa;
+      --accent-border: #e53945;
+      --accent-error-text: #ff949b;
+      --accent-surface: #261015;
+      --text-primary: #e8ebf2;
+      --text-body: #cfd4e2;
+      --text-code: #d6dbe8;
+      --text-muted: #a9b0c2;
+      --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "Cascadia Code", "Segoe UI Mono", Consolas, ui-monospace, monospace;
+      --radius: 6px;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-snap: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-canvas);
+      color: var(--text-body);
+      font-family: var(--font-sans);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-size: 16.5px;
+      line-height: 1.65;
+      background: var(--bg-canvas);
+      color: var(--text-body);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 100;
+      padding: 8px 14px;
+      background: var(--accent-fill);
+      color: var(--accent-ink);
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: var(--radius);
+    }
+
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    button, a.btn-primary, a.btn-secondary {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent-border);
+      outline-offset: 2px;
+    }
+
+    /* Compact utility header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 64px;
+      background: rgba(11, 12, 16, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-panel);
+    }
+
+    .topbar-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .site-id {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .site-id span {
+      color: var(--accent-border);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--text-body);
+      text-decoration: none;
+      font-size: 0.96rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color 140ms var(--ease-out);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      white-space: nowrap;
+      text-decoration: none;
+      user-select: none;
+      transition: background-color 150ms var(--ease-enter), border-color 150ms var(--ease-enter), transform 140ms var(--ease-enter);
+    }
+
+    .btn-primary:hover,
+    .btn-secondary:hover,
+    .tab-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-fill);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent-border);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-fill-hover);
+      border-color: var(--text-primary);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-control);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-primary);
+      background: #2a3040;
+    }
+
+    .btn-primary.is-copied,
+    .btn-secondary.is-copied,
+    .tab-btn.is-copied {
+      border-color: var(--accent-fill);
+      background: var(--accent-surface);
+      color: var(--text-primary);
+    }
+
+    .btn-primary:active,
+    .btn-secondary:active,
+    .step-btn:active,
+    .tab-btn:active,
+    .ledger-link:active {
+      transform: scale(0.97);
+    }
+
+    /* Hero: Architectural offset split */
+    .hero {
+      padding: 56px 0 64px;
+      border-bottom: 1px solid var(--border-panel);
+      background: var(--bg-canvas);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 48px;
+      align-items: end;
+    }
+
+    .hero-grid > *,
+    .workbench > *,
+    .code-split > *,
+    .handoff-grid > * {
+      min-width: 0;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 3.8vw, 3.3rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      max-width: 20ch;
+      color: var(--text-primary);
+    }
+
+    .hero-lead {
+      margin: 0 0 28px;
+      color: var(--text-body);
+      font-size: 1.1rem;
+      line-height: 1.65;
+      max-width: 52ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .ledger {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-panel);
+      border-top: 3px solid var(--accent-fill);
+      border-radius: var(--radius);
+    }
+
+    .ledger-head {
+      padding: 14px 18px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .ledger-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ledger-link {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 14px;
+      padding: 14px 18px;
+      text-decoration: none;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 140ms var(--ease-out);
+    }
+
+    .ledger-link:last-child {
+      border-bottom: none;
+    }
+
+    .ledger-link:hover {
+      background: var(--bg-elevated);
+    }
+
+    .ledger-link:hover .ledger-meta {
+      transform: translateX(3px);
+    }
+
+    .ledger-name {
+      font-family: var(--font-mono);
+      font-size: 0.93rem;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+      color: var(--text-primary);
+    }
+
+    .ledger-meta {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-body);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 9px;
+      border-radius: 4px;
+      white-space: nowrap;
+      transition: transform 160ms var(--ease-enter);
+    }
+
+    /* Sections */
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border-panel);
+      background: var(--bg-canvas);
+    }
+
+    .section.section-band {
+      background: var(--bg-band);
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+      max-width: 62ch;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .section-lead {
+      margin: 0;
+      color: var(--text-body);
+      font-size: 1.04rem;
+      line-height: 1.6;
+    }
+
+    #inspector-desc {
+      margin: 0;
+      color: var(--text-body);
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    /* Horizontal connected pipeline track */
+    .pipeline-track {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .step-btn {
+      position: relative;
+      text-align: left;
+      padding: 14px 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-panel);
+      border-radius: var(--radius);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      transition: border-color 160ms var(--ease-enter), background-color 160ms var(--ease-enter), transform 160ms var(--ease-enter);
+    }
+
+    .step-btn:hover {
+      border-color: var(--text-primary);
+      background: var(--bg-elevated);
+      transform: translateY(-2px);
+    }
+
+    .step-btn.is-active {
+      border: 1px solid var(--accent-border);
+      border-left: 4px solid var(--accent-border);
+      background: var(--accent-surface);
+    }
+
+    .step-idx {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .step-btn.is-active .step-idx {
+      color: var(--text-primary);
+    }
+
+    .step-title {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    /* Workbench split */
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-panel);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .panel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .panel-bar h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-control);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: border-color 150ms var(--ease-enter), color 150ms var(--ease-enter), background-color 150ms var(--ease-enter), transform 140ms var(--ease-enter);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--text-primary);
+      background: #2a3040;
+    }
+
+    .tab-btn.is-active {
+      color: var(--accent-ink);
+      border-color: var(--accent-border);
+      background: var(--accent-fill);
+      font-weight: 600;
+    }
+
+    /* Form inside validator */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--bg-code);
+      border: 1px solid var(--border-control);
+      border-radius: var(--radius);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .field textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 500;
+      border: 1px solid var(--border-control);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .status-banner.is-error {
+      border: 1px solid var(--accent-border);
+      border-left: 4px solid var(--accent-border);
+      background: var(--accent-surface);
+      color: var(--text-primary);
+    }
+
+    .status-tag {
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #2b3142;
+      border: 1px solid var(--border-control);
+      color: var(--text-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-banner.is-error .status-tag {
+      background: var(--accent-fill);
+      border-color: var(--accent-border);
+      color: var(--accent-ink);
+    }
+
+    pre.code-block {
+      margin: 0;
+      padding: 16px 18px;
+      background: var(--bg-code);
+      border: 1px solid var(--border-panel);
+      border-radius: var(--radius);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--text-code);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      overflow-x: auto;
+      max-height: 380px;
+    }
+
+    .trace-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .trace-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 11px 14px;
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* Section 2: 38 / 62 Code & Error Workflow Explorer */
+    .code-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .artifact-btn {
+      width: 100%;
+      text-align: left;
+      padding: 16px 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-panel);
+      border-radius: var(--radius);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      transition: border-color 160ms var(--ease-enter), background-color 160ms var(--ease-enter), transform 160ms var(--ease-enter);
+    }
+
+    .artifact-btn:hover {
+      border-color: var(--text-primary);
+      background: var(--bg-elevated);
+      transform: translateY(-2px);
+    }
+
+    .artifact-btn.is-active {
+      border: 1px solid var(--accent-border);
+      border-left: 4px solid var(--accent-border);
+      background: var(--accent-surface);
+    }
+
+    .artifact-file {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.93rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .artifact-why {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--text-body);
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+
+    .artifact-check {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-body);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 9px;
+      border-radius: 4px;
+    }
+
+    /* Section 3: Handoff two-column notes (no repeated table) */
+    .handoff-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .handoff-col {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-panel);
+      border-top: 3px solid var(--accent-fill);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 180ms var(--ease-enter), transform 180ms var(--ease-enter);
+    }
+
+    .handoff-col:hover {
+      border-color: var(--text-primary);
+      border-top-color: var(--accent-fill);
+      transform: translateY(-2px);
+    }
+
+    .handoff-col h3 {
+      margin: 0 0 10px;
+      font-size: 1.14rem;
+      color: var(--text-primary);
+    }
+
+    .handoff-col p {
+      margin: 0 0 12px;
+      color: var(--text-body);
+      font-size: 0.98rem;
+      line-height: 1.6;
+      max-width: 58ch;
+    }
+
+    .handoff-col ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-primary);
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    .handoff-col li {
+      margin-bottom: 6px;
+    }
+
+    footer {
+      padding: 28px 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      background: var(--bg-canvas);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    footer a {
+      color: var(--text-primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--accent-border);
+    }
+
+    @media (max-width: 1100px) {
+      .pipeline-track {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .workbench,
+      .code-split,
+      .handoff-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pipeline-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .site-id {
+        font-size: 0.9rem;
+      }
+
+      .topbar .btn-primary {
+        height: 36px;
+        padding: 0 12px;
+        font-size: 0.85rem;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .pipeline-track {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @keyframes riseIn {
+      from {
+        opacity: 0.35;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes swapIn {
+      from {
+        opacity: 0.45;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes guardPulse {
+      0% {
+        transform: scale(0.988);
+      }
+      55% {
+        transform: scale(1.012);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .hero-rise {
+      animation: riseIn 360ms var(--ease-enter) var(--delay, 0ms) both;
+    }
+
+    .is-swapping {
+      animation: swapIn 190ms var(--ease-enter) both;
+    }
+
+    .is-pulsing {
+      animation: guardPulse 240ms var(--ease-enter) both;
+    }
+
+    .has-motion .reveal {
+      opacity: 0.92;
+      transform: translateY(10px);
+      transition: opacity 340ms var(--ease-enter) var(--delay, 0ms), transform 340ms var(--ease-enter) var(--delay, 0ms), border-color 160ms var(--ease-enter), background-color 160ms var(--ease-enter);
+    }
+
+    .has-motion .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .has-motion .step-btn.reveal.is-visible:hover,
+    .has-motion .artifact-btn.reveal.is-visible:hover,
+    .has-motion .handoff-col.reveal.is-visible:hover {
+      transform: translateY(-2px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+
+      .has-motion .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+  <script>
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("has-motion");
+    }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="site-id">n8n <span>/</span> Python Automation</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#pipeline">Pipeline</a>
+        <a href="#code">Source modules</a>
+        <a href="#handoff">Handoff</a>
+      </nav>
+      <a class="btn-primary" href="workflows/triage-inbound-leads-ai.json" download="triage-inbound-leads-ai.json">Download n8n JSON</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-rise" style="--delay: 0ms;">Lead triage workflows and Python workers.</h1>
+          <p class="hero-lead hero-rise" style="--delay: 55ms;">
+            Test the webhook payload guard directly in your browser, inspect two verified n8n test runs, or download the source files for your own server.
+          </p>
+          <div class="hero-actions hero-rise" style="--delay: 105ms;">
+            <a class="btn-primary" href="#pipeline">Test webhook guard</a>
+            <a class="btn-secondary" href="#code">Browse Python source</a>
+          </div>
+        </div>
+
+        <div class="ledger hero-rise" style="--delay: 85ms;" aria-label="Included deliverables">
+          <div class="ledger-head">
+            <span>Deliverables on this page</span>
+            <span class="tabular">4 verified files</span>
+          </div>
+          <div class="ledger-list">
+            <a class="ledger-link hero-rise" style="--delay: 140ms;" href="#pipeline">
+              <span class="ledger-name">triage-inbound-leads-ai.json</span>
+              <span class="ledger-meta">13 nodes / 2 test runs</span>
+            </a>
+            <a class="ledger-link hero-rise" style="--delay: 185ms;" href="#code" data-jump-artifact="err">
+              <span class="ledger-name">notify-telegram-on-error.json</span>
+              <span class="ledger-meta">Error Trigger</span>
+            </a>
+            <a class="ledger-link hero-rise" style="--delay: 230ms;" href="#code" data-jump-artifact="playwright">
+              <span class="ledger-name">playwright_booking_bot.py</span>
+              <span class="ledger-meta">2 unit tests pass</span>
+            </a>
+            <a class="ledger-link hero-rise" style="--delay: 275ms;" href="#code" data-jump-artifact="backtest">
+              <span class="ledger-name">strategy_backtest_engine.py</span>
+              <span class="ledger-meta">1 unit test passes</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" id="pipeline">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>How the inbound lead workflow runs</h2>
+          <p class="section-lead">
+            Select any stage along the path to read its real node settings, or edit the test form below to see bad inputs blocked before calling OpenAI.
+          </p>
+        </div>
+
+        <div class="pipeline-track" role="tablist" aria-label="Lead triage workflow stages">
+          <button class="step-btn reveal is-active" style="--delay: 0ms;" type="button" role="tab" aria-selected="true" data-node="webhook">
+            <span class="step-idx tabular">Step 01</span>
+            <span class="step-title">Webhook POST</span>
+          </button>
+          <button class="step-btn reveal" style="--delay: 30ms;" type="button" role="tab" aria-selected="false" data-node="validator">
+            <span class="step-idx tabular">Step 02</span>
+            <span class="step-title">Schema Guard</span>
+          </button>
+          <button class="step-btn reveal" style="--delay: 60ms;" type="button" role="tab" aria-selected="false" data-node="agent">
+            <span class="step-idx tabular">Step 03</span>
+            <span class="step-title">AI Lead Scorer</span>
+          </button>
+          <button class="step-btn reveal" style="--delay: 90ms;" type="button" role="tab" aria-selected="false" data-node="switch">
+            <span class="step-idx tabular">Step 04</span>
+            <span class="step-title">Priority Switch</span>
+          </button>
+          <button class="step-btn reveal" style="--delay: 120ms;" type="button" role="tab" aria-selected="false" data-node="telegram">
+            <span class="step-idx tabular">Step 05</span>
+            <span class="step-title">Telegram Alert</span>
+          </button>
+          <button class="step-btn reveal" style="--delay: 150ms;" type="button" role="tab" aria-selected="false" data-node="errwf">
+            <span class="step-idx tabular">Safety Net</span>
+            <span class="step-title">Error Workflow</span>
+          </button>
+        </div>
+
+        <div class="workbench">
+          <div class="panel reveal" style="--delay: 60ms;">
+            <div class="panel-bar">
+              <h3>Live webhook payload validator</h3>
+              <div class="tab-row">
+                <button class="tab-btn" type="button" id="preset-valid">Load hot lead</button>
+                <button class="tab-btn" type="button" id="preset-bad">Load invalid payload</button>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="lead-name">name (required)</label>
+                <input id="lead-name" type="text" value="Alex Rivera" />
+              </div>
+              <div class="field">
+                <label for="lead-contact">contact (min 3 chars)</label>
+                <input id="lead-contact" type="text" value="+15550192834" />
+              </div>
+              <div class="field">
+                <label for="lead-source">source (allowed enum)</label>
+                <select id="lead-source">
+                  <option value="missed_call_sms" selected>missed_call_sms</option>
+                  <option value="web_form">web_form</option>
+                  <option value="telegram">telegram</option>
+                  <option value="marketplace">marketplace</option>
+                  <option value="unknown_channel">unknown_channel (invalid)</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="lead-message">message (min 5 chars)</label>
+                <textarea id="lead-message">Need a quote for 3 excavator attachments delivered to Dallas next week.</textarea>
+              </div>
+            </div>
+
+            <div class="status-banner" id="val-banner">
+              <span id="val-banner-text">Payload passes schema guard and proceeds to OpenAI scoring.</span>
+              <span class="status-tag tabular" id="val-status-tag">HTTP 200</span>
+            </div>
+
+            <pre class="code-block" id="val-output" style="max-height: 300px;"></pre>
+          </div>
+
+          <div class="panel reveal" style="--delay: 120ms;">
+            <div class="panel-bar">
+              <h3 id="inspector-title">Step 01: Webhook POST</h3>
+              <div class="tab-row" role="tablist" aria-label="Inspector view">
+                <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-view="node">Node config</button>
+                <button class="tab-btn" type="button" role="tab" aria-selected="false" data-view="trace">Test run trace</button>
+              </div>
+            </div>
+            <p id="inspector-desc"></p>
+            <div id="inspector-node-wrap">
+              <pre class="code-block" id="inspector-code" style="max-height: 310px;"></pre>
+            </div>
+            <div id="inspector-trace-wrap" hidden>
+              <div class="tab-row" style="margin-bottom: 10px;">
+                <button class="tab-btn is-active" type="button" data-trace="run2">Run #2 (200 OK)</button>
+                <button class="tab-btn" type="button" data-trace="run1">Run #1 (400 Guard)</button>
+              </div>
+              <div class="trace-list" id="trace-rows"></div>
+            </div>
+            <div class="tab-row">
+              <button class="btn-secondary" type="button" id="copy-wf-btn">Copy full workflow JSON</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="code">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Error workflow and Python workers</h2>
+          <p class="section-lead">
+            Every source module solves one operational requirement and carries its own automated check.
+          </p>
+        </div>
+
+        <div class="code-split">
+          <div class="trace-list" role="tablist" aria-label="Source artifacts">
+            <button class="artifact-btn reveal is-active" style="--delay: 0ms;" type="button" role="tab" aria-selected="true" data-artifact="playwright">
+              <span class="artifact-file">demos/playwright_booking_bot.py</span>
+              <span class="artifact-why">Runs isolated browser sessions with dedicated proxies, saved cookie state, and retry backoff so one expired session never drops sibling client accounts.</span>
+              <span class="artifact-check">Verified: 2 unit tests pass</span>
+            </button>
+            <button class="artifact-btn reveal" style="--delay: 55ms;" type="button" role="tab" aria-selected="false" data-artifact="backtest">
+              <span class="artifact-file">demos/strategy_backtest_engine.py</span>
+              <span class="artifact-why">Replays historical price or odds ticks sequentially with capped fractional Kelly sizing and tracks peak-to-trough drawdown.</span>
+              <span class="artifact-check">Verified: 1 unit test passes</span>
+            </button>
+            <button class="artifact-btn reveal" style="--delay: 110ms;" type="button" role="tab" aria-selected="false" data-artifact="err">
+              <span class="artifact-file">workflows/notify-telegram-on-error.json</span>
+              <span class="artifact-why">Catches unhandled timeouts or failures from any linked n8n workflow and sends the failed node name, error text, and run URL to Telegram.</span>
+              <span class="artifact-check">Verified: n8n schema valid</span>
+            </button>
+          </div>
+
+          <div class="panel reveal" style="--delay: 90ms;">
+            <div class="panel-bar">
+              <h3 class="mono" id="artifact-heading" style="font-size: 1rem;">demos/playwright_booking_bot.py</h3>
+              <div class="tab-row">
+                <button class="tab-btn" type="button" id="copy-artifact-btn">Copy file</button>
+                <a class="tab-btn" id="download-artifact-link" href="demos/playwright_booking_bot.py" download="playwright_booking_bot.py" style="display: inline-flex; align-items: center; text-decoration: none;">Download</a>
+              </div>
+            </div>
+            <pre class="code-block" id="artifact-code" style="max-height: none;"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" id="handoff" style="border-bottom: 1px solid var(--border-panel);">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>What you plug in before going live</h2>
+          <p class="section-lead">
+            Nothing sensitive is stored inside the exported files. To activate the n8n workflows on your instance, wire your own keys once.
+          </p>
+        </div>
+
+        <div class="handoff-grid">
+          <div class="handoff-col reveal" style="--delay: 0ms;">
+            <h3>Credentials you bind in n8n</h3>
+            <p>Each external service node uses n8n credential placeholders rather than text fields.</p>
+            <ul>
+              <li>OpenAI API key on the scoring and schema-fixer nodes</li>
+              <li>Telegram Bot token from BotFather on the sales alert and error nodes</li>
+              <li>Target Telegram chat ID replacing the placeholder parameter</li>
+            </ul>
+          </div>
+          <div class="handoff-col reveal" style="--delay: 70ms;">
+            <h3>Checks included in this workspace</h3>
+            <p>Both the n8n exports and the Python modules can be re-verified locally without external API calls.</p>
+            <ul>
+              <li>Pinned n8n test runs covering HTTP 200 and HTTP 400 branches</li>
+              <li>Python unittest suite covering retry recovery, proxy options, and drawdown math</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Exported from n8n Workflow SDK and tested with Python 3.14 unittest.</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const NODE_DATA = {
+        webhook: {
+          title: "Step 01: Webhook POST",
+          desc: "Listens on POST /webhook/inbound-lead and hands status codes (200, 400, 502) to downstream Respond nodes instead of always returning 200.",
+          code: JSON.stringify({
+            node: "n8n-nodes-base.webhook (v2.2)",
+            httpMethod: "POST",
+            path: "inbound-lead",
+            responseMode: "responseNode"
+          }, null, 2)
+        },
+        validator: {
+          title: "Step 02: Schema Guard",
+          desc: "Runs inline JS validation inside a Set node before any paid LLM call. Rejects empty names, short messages, or unknown channels with HTTP 400.",
+          code: `// Exact guard inside Validate Lead Payload\nconst REQUIRED = ["name", "contact", "message", "source"];\nif (errors.length > 0) {\n  return { valid: false, details, requiredSchema };\n}`
+        },
+        agent: {
+          title: "Step 03: AI Lead Scorer",
+          desc: "Classifies lead priority (hot, warm, cold) and drafts a short first reply using gpt-4o-mini at temperature 0.1 with autoFix JSON parsing and HTTP 502 fallback.",
+          code: JSON.stringify({
+            node: "@n8n/n8n-nodes-langchain.agent (v3.1)",
+            model: "gpt-4o-mini (temp 0.1)",
+            outputParser: "outputParserStructured (autoFix: true)",
+            retryOnFail: { maxTries: 3, waitBetweenTries: 5000 },
+            onError: "Return 502 AI Error"
+          }, null, 2)
+        },
+        switch: {
+          title: "Step 04: Priority Switch",
+          desc: "Routes hot leads to Telegram escalation and sends warm or cold leads straight to HTTP 200, with an extra fallback branch so unexpected outputs never drop silently.",
+          code: JSON.stringify({
+            node: "n8n-nodes-base.switch (v3.5)",
+            rules: ["hot -> Notify Sales in Telegram", "warm -> Return 200", "cold_or_other (fallback) -> Return 200"]
+          }, null, 2)
+        },
+        telegram: {
+          title: "Step 05: Telegram Alert",
+          desc: "Posts qualified hot lead details and draft reply to the sales team chat with n8n attribution turned off and 3x retry backoff on network errors.",
+          code: `HOT LEAD ({{ source }})\nName: {{ name }}\nContact: {{ contact }}\nIntent: {{ intent }}\nSummary: {{ summary }}`
+        },
+        errwf: {
+          title: "Safety Net: Error Workflow",
+          desc: "Separate Error Trigger workflow that catches timeouts or crashes outside node branches and sends the workflow name, failed node, and execution URL to Telegram.",
+          code: JSON.stringify({
+            trigger: "n8n-nodes-base.errorTrigger (v1)",
+            action: "n8n-nodes-base.telegram (sendMessage, retryOnFail: 3)",
+            fields: ["workflow.name", "execution.lastNodeExecuted", "execution.error.message", "execution.url"]
+          }, null, 2)
+        }
+      };
+
+      const TRACES = {
+        run2: [
+          { name: "Receive Inbound Lead", tag: "pinned", ms: "0 ms" },
+          { name: "Validate Lead Payload", tag: "valid: true", ms: "2 ms" },
+          { name: "If Payload Valid", tag: "true branch", ms: "1 ms" },
+          { name: "Score Lead with AI", tag: "pinned (hot)", ms: "0 ms" },
+          { name: "Route by Priority", tag: "hot case", ms: "6 ms" },
+          { name: "Notify Sales in Telegram", tag: "pinned", ms: "1 ms" },
+          { name: "Return 200 Lead Result", tag: "HTTP 200", ms: "8 ms" }
+        ],
+        run1: [
+          { name: "Receive Inbound Lead", tag: "pinned", ms: "0 ms" },
+          { name: "Validate Lead Payload", tag: "valid: false", ms: "24 ms" },
+          { name: "If Payload Valid", tag: "false branch", ms: "4 ms" },
+          { name: "Return 400 Validation Error", tag: "HTTP 400", ms: "6 ms" }
+        ]
+      };
+
+      const ARTIFACTS = {
+        playwright: {
+          title: "demos/playwright_booking_bot.py",
+          href: "demos/playwright_booking_bot.py",
+          dl: "playwright_booking_bot.py",
+          code: `def build_context_options(session: AccountSession) -> dict[str, object]:\n    options = {"viewport": {"width": 1366, "height": 768}, "ignore_https_errors": False}\n    if session.storage_state_path.exists():\n        options["storage_state"] = str(session.storage_state_path)\n    if session.proxy_url:\n        options["proxy"] = {"server": session.proxy_url}\n    return options\n\nasync def run_with_retries(session, action, notify=None, base_delay_sec=1.5):\n    for attempt in range(1, session.max_retries + 1):\n        try:\n            slot = await action(session)\n            if slot is None:\n                return SlotCheckResult(session.account_id, None, False, attempt)\n            if notify is not None:\n                await notify(f"[{session.account_id}] Booked slot: {slot}")\n            return SlotCheckResult(session.account_id, slot, True, attempt)\n        except Exception as exc:\n            if attempt < session.max_retries:\n                await asyncio.sleep(base_delay_sec * (2 ** (attempt - 1)))\n    return SlotCheckResult(session.account_id, None, False, session.max_retries, error=str(exc))`
+        },
+        backtest: {
+          title: "demos/strategy_backtest_engine.py",
+          href: "demos/strategy_backtest_engine.py",
+          dl: "strategy_backtest_engine.py",
+          code: `def compute_fractional_kelly_stake(\n    bankroll: float,\n    implied_fair_odds: float,\n    offered_odds: float,\n    kelly_fraction: float,\n    max_stake_pct: float,\n) -> float:\n    if bankroll <= 0 or implied_fair_odds <= 1.0 or offered_odds <= 1.0:\n        return 0.0\n    fair_prob = 1.0 / implied_fair_odds\n    b = offered_odds - 1.0\n    full_kelly = (fair_prob * offered_odds - 1.0) / b\n    if full_kelly <= 0:\n        return 0.0\n    capped_pct = min(full_kelly * kelly_fraction, max_stake_pct)\n    return round(bankroll * capped_pct, 2)`
+        },
+        err: {
+          title: "workflows/notify-telegram-on-error.json",
+          href: "workflows/notify-telegram-on-error.json",
+          dl: "notify-telegram-on-error.json",
+          code: JSON.stringify({
+            name: "Notify Telegram on workflow error",
+            nodes: [
+              { name: "On Workflow Error", type: "n8n-nodes-base.errorTrigger", typeVersion: 1 },
+              {
+                name: "Send Error Alert",
+                type: "n8n-nodes-base.telegram",
+                retryOnFail: true,
+                maxTries: 3,
+                waitBetweenTries: 5000,
+                parameters: {
+                  resource: "message",
+                  operation: "sendMessage",
+                  additionalFields: { appendAttribution: false, parse_mode: "HTML" }
+                }
+              }
+            ]
+          }, null, 2)
+        }
+      };
+
+      // Motion Helpers (GPU transform & opacity only)
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function triggerAnim(el, cls) {
+        if (reduceMotion || !el) return;
+        el.classList.remove(cls);
+        void el.offsetWidth;
+        el.classList.add(cls);
+      }
+
+      // Live Schema Validator (mirrors Validate Lead Payload IIFE)
+      const nameIn = document.getElementById("lead-name");
+      const contactIn = document.getElementById("lead-contact");
+      const sourceIn = document.getElementById("lead-source");
+      const msgIn = document.getElementById("lead-message");
+      const valBanner = document.getElementById("val-banner");
+      const valText = document.getElementById("val-banner-text");
+      const valTag = document.getElementById("val-status-tag");
+      const valOut = document.getElementById("val-output");
+      let lastIsError = null;
+
+      function runValidator(forcePulse) {
+        const body = {
+          name: nameIn.value,
+          contact: contactIn.value,
+          message: msgIn.value,
+          source: sourceIn.value
+        };
+        const errors = [];
+        if (typeof body.name !== "string" || body.name.trim().length < 1) {
+          errors.push({ p: "name", m: "Must be a non-empty string" });
+        }
+        if (typeof body.contact !== "string" || body.contact.trim().length < 3) {
+          errors.push({ p: "contact", m: "Must be at least 3 characters" });
+        }
+        if (typeof body.message !== "string" || body.message.trim().length < 5) {
+          errors.push({ p: "message", m: "Must be at least 5 characters" });
+        }
+        if (["web_form", "missed_call_sms", "telegram", "marketplace"].indexOf(body.source) === -1) {
+          errors.push({ p: "source", m: "Must be one of: web_form, missed_call_sms, telegram, marketplace" });
+        }
+
+        const isErr = errors.length > 0;
+        if (!isErr) {
+          valBanner.classList.remove("is-error");
+          valText.textContent = "Valid payload. Proceeds to AI Lead Scorer and returns HTTP 200.";
+          valTag.textContent = "HTTP 200";
+          valOut.textContent = JSON.stringify({
+            valid: true,
+            forwardedTo: "Score Lead with AI",
+            payload: body
+          }, null, 2);
+        } else {
+          const details = {};
+          errors.forEach((e) => { details[e.p] = e.m; });
+          valBanner.classList.add("is-error");
+          valText.textContent = "Blocked before OpenAI call (" + errors.length + " validation issues).";
+          valTag.textContent = "HTTP 400";
+          valOut.textContent = JSON.stringify({
+            error: "validation_error",
+            message: "Validation failed (" + errors.length + "): " + errors.map((e) => e.p + ": " + e.m).join("; "),
+            details: details
+          }, null, 2);
+        }
+        if (lastIsError !== null && (lastIsError !== isErr || forcePulse)) {
+          triggerAnim(valBanner, "is-pulsing");
+          triggerAnim(valOut, "is-swapping");
+        }
+        lastIsError = isErr;
+      }
+
+      [nameIn, contactIn, sourceIn, msgIn].forEach((el) => el.addEventListener("input", () => runValidator(false)));
+      document.getElementById("preset-valid").addEventListener("click", () => {
+        nameIn.value = "Alex Rivera";
+        contactIn.value = "+15550192834";
+        sourceIn.value = "missed_call_sms";
+        msgIn.value = "Need a quote for 3 excavator attachments delivered to Dallas next week.";
+        runValidator(true);
+      });
+      document.getElementById("preset-bad").addEventListener("click", () => {
+        nameIn.value = "";
+        contactIn.value = "+15550192834";
+        sourceIn.value = "unknown_channel";
+        msgIn.value = "hi";
+        runValidator(true);
+      });
+      runValidator(false);
+
+      // Node & Trace Inspector
+      const inspTitle = document.getElementById("inspector-title");
+      const inspDesc = document.getElementById("inspector-desc");
+      const inspCode = document.getElementById("inspector-code");
+      const nodeWrap = document.getElementById("inspector-node-wrap");
+      const traceWrap = document.getElementById("inspector-trace-wrap");
+      const traceRows = document.getElementById("trace-rows");
+      let hasSelectedNode = false;
+
+      function selectNode(key) {
+        const d = NODE_DATA[key];
+        inspTitle.textContent = d.title;
+        inspDesc.textContent = d.desc;
+        inspCode.textContent = d.code;
+        document.querySelectorAll("[data-node]").forEach((btn) => {
+          const active = btn.dataset.node === key;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        if (hasSelectedNode) {
+          triggerAnim(inspDesc, "is-swapping");
+          triggerAnim(inspCode, "is-swapping");
+        }
+        hasSelectedNode = true;
+      }
+
+      document.querySelectorAll("[data-node]").forEach((btn) => {
+        btn.addEventListener("click", () => selectNode(btn.dataset.node));
+      });
+      selectNode("webhook");
+
+      document.querySelectorAll("[data-view]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const isNode = btn.dataset.view === "node";
+          nodeWrap.hidden = !isNode;
+          traceWrap.hidden = isNode;
+          document.querySelectorAll("[data-view]").forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          triggerAnim(isNode ? nodeWrap : traceWrap, "is-swapping");
+        });
+      });
+
+      let hasSelectedTrace = false;
+      function selectTrace(key) {
+        traceRows.innerHTML = "";
+        TRACES[key].forEach((step) => {
+          const row = document.createElement("div");
+          row.className = "trace-row";
+          const left = document.createElement("span");
+          left.textContent = step.name;
+          const right = document.createElement("span");
+          right.className = "mono tabular";
+          right.style.fontSize = "0.86rem";
+          right.style.color = step.tag.includes("400") ? "var(--accent-error-text)" : "var(--text-body)";
+          right.textContent = step.tag + " (" + step.ms + ")";
+          row.append(left, right);
+          traceRows.appendChild(row);
+        });
+        document.querySelectorAll("[data-trace]").forEach((b) => {
+          b.classList.toggle("is-active", b.dataset.trace === key);
+        });
+        if (hasSelectedTrace) {
+          triggerAnim(traceRows, "is-swapping");
+        }
+        hasSelectedTrace = true;
+      }
+
+      document.querySelectorAll("[data-trace]").forEach((btn) => {
+        btn.addEventListener("click", () => selectTrace(btn.dataset.trace));
+      });
+      selectTrace("run2");
+
+      const copyWfBtn = document.getElementById("copy-wf-btn");
+      copyWfBtn.addEventListener("click", async () => {
+        try {
+          const res = await fetch("workflows/triage-inbound-leads-ai.json");
+          const txt = await res.text();
+          await navigator.clipboard.writeText(txt);
+          copyWfBtn.textContent = "Copied workflow JSON";
+          copyWfBtn.classList.add("is-copied");
+          setTimeout(() => {
+            copyWfBtn.textContent = "Copy full workflow JSON";
+            copyWfBtn.classList.remove("is-copied");
+          }, 1400);
+        } catch {
+          copyWfBtn.textContent = "Use download link in header";
+        }
+      });
+
+      // Artifact Switcher
+      const artHeading = document.getElementById("artifact-heading");
+      const artCode = document.getElementById("artifact-code");
+      const artDl = document.getElementById("download-artifact-link");
+      const copyArtBtn = document.getElementById("copy-artifact-btn");
+      let hasSelectedArt = false;
+
+      function selectArtifact(key) {
+        const item = ARTIFACTS[key];
+        artHeading.textContent = item.title;
+        artCode.textContent = item.code;
+        artDl.setAttribute("href", item.href);
+        artDl.setAttribute("download", item.dl);
+        document.querySelectorAll("[data-artifact]").forEach((b) => {
+          const active = b.dataset.artifact === key;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        if (hasSelectedArt) {
+          triggerAnim(artHeading, "is-swapping");
+          triggerAnim(artCode, "is-swapping");
+        }
+        hasSelectedArt = true;
+      }
+
+      document.querySelectorAll("[data-artifact]").forEach((btn) => {
+        btn.addEventListener("click", () => selectArtifact(btn.dataset.artifact));
+      });
+      document.querySelectorAll("[data-jump-artifact]").forEach((link) => {
+        link.addEventListener("click", () => selectArtifact(link.dataset.jumpArtifact));
+      });
+      selectArtifact("playwright");
+
+      copyArtBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(artCode.textContent);
+          copyArtBtn.textContent = "Copied";
+          copyArtBtn.classList.add("is-copied");
+          setTimeout(() => {
+            copyArtBtn.textContent = "Copy file";
+            copyArtBtn.classList.remove("is-copied");
+          }, 1400);
+        } catch {
+          copyArtBtn.textContent = "Copy failed";
+        }
+      });
+
+      // Scroll Reveal (IntersectionObserver)
+      const revealEls = Array.from(document.querySelectorAll(".reveal"));
+      function revealVisible() {
+        const limit = window.innerHeight * 0.96;
+        revealEls.forEach((el) => {
+          if (el.getBoundingClientRect().top <= limit) {
+            el.classList.add("is-visible");
+          }
+        });
+      }
+      if (!reduceMotion && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.06, rootMargin: "0px 0px -30px 0px" });
+        revealEls.forEach((el) => io.observe(el));
+        revealVisible();
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", () => {
+            const target = document.querySelector(anchor.getAttribute("href"));
+            if (!target) return;
+            const cut = target.getBoundingClientRect().bottom + window.scrollY;
+            revealEls.forEach((el) => {
+              if (el.getBoundingClientRect().top + window.scrollY <= cut + 120) {
+                el.classList.add("is-visible");
+                io.unobserve(el);
+              }
+            });
+          });
+        });
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+    })();
+  </script>
+</body>
+</html>
