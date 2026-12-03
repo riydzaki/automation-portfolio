@@ -7,24 +7,25 @@
   <link rel="icon" href="data:," />
   <style>
     :root {
-      --bg-canvas: #0b0c10;
-      --bg-band: #101218;
-      --bg-surface: #171a22;
-      --bg-elevated: #202430;
-      --bg-code: #0e1016;
-      --border-subtle: #565e76;
-      --border-panel: #5f6882;
-      --border-control: #747e9a;
-      --accent-fill: #c41c29;
-      --accent-fill-hover: #d42230;
+      color-scheme: light dark;
+      --bg-canvas: light-dark(#f5f4f3, #0b0c10);
+      --bg-band: light-dark(#efedee, #101218);
+      --bg-surface: light-dark(#fffefe, #171a22);
+      --bg-elevated: light-dark(#e9e5e7, #202430);
+      --bg-code: light-dark(#f3f0f1, #0e1016);
+      --border-subtle: light-dark(#e1dadc, #272b38);
+      --border-panel: light-dark(#d7ced2, #303544);
+      --border-control: light-dark(#a69ba2, #464d61);
+      --accent-fill: light-dark(#b91733, #bf2040);
+      --accent-fill-hover: light-dark(#a2162e, #c82b49);
       --accent-ink: #f7f8fa;
-      --accent-border: #e53945;
-      --accent-error-text: #ff949b;
-      --accent-surface: #261015;
-      --text-primary: #e8ebf2;
-      --text-body: #cfd4e2;
-      --text-code: #d6dbe8;
-      --text-muted: #a9b0c2;
+      --accent-border: var(--accent-fill);
+      --accent-error-text: light-dark(#a21c37, #f5a1b0);
+      --accent-surface: light-dark(#f8dce4, #30121c);
+      --text-primary: light-dark(#29232b, #e8ebf2);
+      --text-body: light-dark(#48434e, #cfd4e2);
+      --text-code: light-dark(#39313c, #d6dbe8);
+      --text-muted: light-dark(#635b66, #a9b0c2);
       --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
       --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
       --font-mono: "Cascadia Code", "Segoe UI Mono", Consolas, ui-monospace, monospace;
@@ -34,12 +35,21 @@
       --ease-snap: cubic-bezier(0.32, 0.72, 0, 1);
     }
 
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
     }
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 76px;
       background: var(--bg-canvas);
       color: var(--text-body);
       font-family: var(--font-sans);
@@ -69,6 +79,16 @@
 
     .skip-link:focus {
       left: 12px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
 
     .mono {
@@ -105,7 +125,7 @@
       top: 0;
       z-index: 40;
       height: 64px;
-      background: rgba(11, 12, 16, 0.95);
+      background: var(--bg-canvas);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-panel);
@@ -183,7 +203,7 @@
 
     .btn-primary:hover {
       background: var(--accent-fill-hover);
-      border-color: var(--text-primary);
+      border-color: var(--border-control);
     }
 
     .btn-secondary {
@@ -193,8 +213,8 @@
     }
 
     .btn-secondary:hover {
-      border-color: var(--text-primary);
-      background: #2a3040;
+      border-color: var(--border-control);
+      background: var(--bg-elevated);
     }
 
     .btn-primary.is-copied,
@@ -262,7 +282,7 @@
     .ledger {
       background: var(--bg-surface);
       border: 1px solid var(--border-panel);
-      border-top: 3px solid var(--accent-fill);
+      border-top-color: var(--accent-fill);
       border-radius: var(--radius);
     }
 
@@ -391,14 +411,13 @@
     }
 
     .step-btn:hover {
-      border-color: var(--text-primary);
+      border-color: var(--border-control);
       background: var(--bg-elevated);
       transform: translateY(-2px);
     }
 
     .step-btn.is-active {
-      border: 1px solid var(--accent-border);
-      border-left: 4px solid var(--accent-border);
+      border-color: var(--accent-border);
       background: var(--accent-surface);
     }
 
@@ -481,14 +500,14 @@
     }
 
     .tab-btn:hover {
-      border-color: var(--text-primary);
-      background: #2a3040;
+      border-color: var(--border-control);
+      background: var(--bg-elevated);
     }
 
     .tab-btn.is-active {
-      color: var(--accent-ink);
+      color: var(--text-primary);
       border-color: var(--accent-border);
-      background: var(--accent-fill);
+      background: var(--accent-surface);
       font-weight: 600;
     }
 
@@ -563,7 +582,7 @@
       font-family: var(--font-mono);
       font-size: 0.85rem;
       font-weight: 700;
-      background: #2b3142;
+      background: var(--bg-surface);
       border: 1px solid var(--border-control);
       color: var(--text-primary);
       white-space: nowrap;
@@ -571,9 +590,9 @@
     }
 
     .status-banner.is-error .status-tag {
-      background: var(--accent-fill);
+      background: var(--accent-surface);
       border-color: var(--accent-border);
-      color: var(--accent-ink);
+      color: var(--accent-error-text);
     }
 
     pre.code-block {
@@ -636,14 +655,13 @@
     }
 
     .artifact-btn:hover {
-      border-color: var(--text-primary);
+      border-color: var(--border-control);
       background: var(--bg-elevated);
       transform: translateY(-2px);
     }
 
     .artifact-btn.is-active {
-      border: 1px solid var(--accent-border);
-      border-left: 4px solid var(--accent-border);
+      border-color: var(--accent-border);
       background: var(--accent-surface);
     }
 
@@ -687,16 +705,9 @@
     .handoff-col {
       background: var(--bg-surface);
       border: 1px solid var(--border-panel);
-      border-top: 3px solid var(--accent-fill);
       border-radius: var(--radius);
       padding: 24px;
       transition: border-color 180ms var(--ease-enter), transform 180ms var(--ease-enter);
-    }
-
-    .handoff-col:hover {
-      border-color: var(--text-primary);
-      border-top-color: var(--accent-fill);
-      transform: translateY(-2px);
     }
 
     .handoff-col h3 {
@@ -761,6 +772,13 @@
       gap: 8px;
     }
 
+    #theme-toggle {
+      width: 38px;
+      padding: 0;
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
     .services-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -774,7 +792,7 @@
       gap: 4px;
       width: fit-content;
       padding: 12px 16px;
-      background: #171a22;
+      background: var(--bg-elevated);
       border: 1px solid var(--border-panel);
       border-radius: 12px 12px 12px 3px;
       overflow-wrap: anywhere;
@@ -816,7 +834,7 @@
       }
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 860px) {
       .nav-links {
         display: none;
       }
@@ -847,8 +865,21 @@
     }
 
     @media (max-width: 480px) {
-      .site-id {
-        white-space: normal;
+      .site-stack {
+        display: none;
+      }
+
+      .topbar-actions {
+        gap: 6px;
+      }
+
+      #theme-toggle {
+        width: 34px;
+      }
+
+      #language-toggle,
+      .topbar .btn-primary {
+        padding: 0 8px;
       }
 
       .pipeline-track {
@@ -914,13 +945,20 @@
     }
 
     .has-motion .step-btn.reveal.is-visible:hover,
-    .has-motion .artifact-btn.reveal.is-visible:hover,
-    .has-motion .handoff-col.reveal.is-visible:hover {
+    .has-motion .artifact-btn.reveal.is-visible:hover {
       transform: translateY(-2px);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      :root[data-theme="light"] {
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after {
         animation: none !important;
         transition: none !important;
         scroll-behavior: auto !important;
@@ -933,6 +971,14 @@
     }
   </style>
   <script>
+    try {
+      const savedTheme = localStorage.getItem("portfolio-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch {
+      // The stylesheet follows the system theme when storage is unavailable.
+    }
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
       document.documentElement.classList.add("has-motion");
     }
@@ -943,7 +989,7 @@
 
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="#top" class="site-id"><b data-en="Ivan">Иван</b> <span>/</span> n8n + Python</a>
+      <a href="#top" class="site-id"><b data-en="Ivan">Иван</b> <span class="site-stack">/ n8n + Python</span></a>
       <nav class="nav-links" aria-label="Основная навигация" data-en-label="Primary">
         <a href="#services" data-en="Services">Услуги</a>
         <a href="#pipeline" data-en="Demo">Демо</a>
@@ -951,20 +997,21 @@
         <a href="#handoff" data-en="Handoff">Запуск</a>
       </nav>
       <div class="topbar-actions">
+        <button class="tab-btn" id="theme-toggle" type="button" aria-label="Сменить тему">☀</button>
         <button class="tab-btn" id="language-toggle" type="button" lang="en" aria-label="Switch to English">EN</button>
         <a class="btn-primary" href="https://t.me/riydzakidev" target="_blank" rel="noopener noreferrer" data-en="Message on Telegram">Написать в Telegram</a>
       </div>
     </div>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <section class="hero" id="top">
       <div class="container hero-grid">
         <div>
           <h1 class="hero-rise" style="--delay: 0ms;" data-en="Lead routing, web scraping and Telegram bots">Автоматизирую обработку заявок. Пишу парсеры и Telegram-ботов</h1>
           <p class="hero-lead hero-rise" style="--delay: 55ms;" data-en="I connect your website to your CRM and Telegram so leads reach the sales team. I work with n8n, Python and Playwright and can build an MVP to test a new process.">Подключаю сайт к CRM и Telegram, чтобы заявки с формы сразу попадали к менеджеру. Работаю с n8n, Python и Playwright. Если нужно проверить идею, могу собрать MVP.</p>
           <div class="hero-actions hero-rise" style="--delay: 105ms;">
-            <a class="btn-primary" href="#pipeline" data-en="Try the lead demo">Попробовать демо</a>
+            <a class="btn-secondary" href="#pipeline" data-en="Try the lead demo">Попробовать демо</a>
             <a class="btn-secondary" href="#code" data-en="Browse source files">Открыть исходники</a>
           </div>
         </div>
@@ -1091,7 +1138,7 @@
             </div>
 
             <div class="status-banner" id="val-banner">
-              <span id="val-banner-text" data-en="Payload passes schema guard and proceeds to OpenAI scoring.">Данные прошли проверку и готовы к оценке в OpenAI.</span>
+              <span id="val-banner-text" role="status" data-en="Payload passes schema guard and proceeds to OpenAI scoring.">Данные прошли проверку и готовы к оценке в OpenAI.</span>
               <span class="status-tag tabular" id="val-status-tag">HTTP 200</span>
             </div>
 
@@ -1107,7 +1154,7 @@
               </div>
             </div>
             <p id="inspector-desc"></p>
-            <div id="inspector-node-wrap">
+            <div id="inspector-node-wrap" role="tabpanel">
               <pre class="code-block" id="inspector-code" style="max-height: 310px;"></pre>
               <div class="telegram-preview" id="telegram-preview" hidden>
                 <p class="mono" data-en="Telegram alert preview">Пример уведомления в Telegram</p>
@@ -1121,7 +1168,7 @@
                 </div>
               </div>
             </div>
-            <div id="inspector-trace-wrap" hidden>
+            <div id="inspector-trace-wrap" role="tabpanel" hidden>
               <div class="tab-row" style="margin-bottom: 10px;">
                 <button class="tab-btn is-active" type="button" data-trace="run2" data-en="Run #2 (200 OK)">Прогон №2 (HTTP 200)</button>
                 <button class="tab-btn" type="button" data-trace="run1" data-en="Run #1 (400 Guard)">Прогон №1 (HTTP 400)</button>
@@ -1166,7 +1213,7 @@
             </button>
           </div>
 
-          <div class="panel reveal" style="--delay: 90ms;">
+          <div class="panel reveal" id="artifact-panel" role="tabpanel" style="--delay: 90ms;">
             <div class="panel-bar">
               <h3 class="mono" id="artifact-heading" style="font-size: 1rem;">demos/playwright_booking_bot.py</h3>
               <div class="tab-row">
@@ -1224,6 +1271,33 @@
   <script>
     (function () {
       const languageToggle = document.getElementById("language-toggle");
+      const themeToggle = document.getElementById("theme-toggle");
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+      function currentTheme() {
+        return document.documentElement.dataset.theme || (systemTheme.matches ? "dark" : "light");
+      }
+
+      function updateThemeToggle() {
+        const toLight = currentTheme() === "dark";
+        const label = toLight ? tr("Switch to light theme", "Включить светлую тему")
+                              : tr("Switch to dark theme", "Включить тёмную тему");
+        themeToggle.textContent = toLight ? "☀" : "☾";
+        themeToggle.setAttribute("aria-label", label);
+        themeToggle.title = label;
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const next = currentTheme() === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem("portfolio-theme", next);
+        } catch {
+          // Keep the selected theme for the current page.
+        }
+        updateThemeToggle();
+      });
+      systemTheme.addEventListener("change", updateThemeToggle);
       const localizedText = Array.from(document.querySelectorAll("[data-en]"), (el) => ({
         el, ru: el.textContent, en: el.dataset.en
       }));
@@ -1339,7 +1413,7 @@
           title: "demos/playwright_booking_bot.py",
           href: "demos/playwright_booking_bot.py",
           dl: "playwright_booking_bot.py",
-          code: `def build_context_options(session: AccountSession) -> dict[str, object]:\n    options = {"viewport": {"width": 1366, "height": 768}, "ignore_https_errors": False}\n    if session.storage_state_path.exists():\n        options["storage_state"] = str(session.storage_state_path)\n    if session.proxy_url:\n        options["proxy"] = {"server": session.proxy_url}\n    return options\n\nasync def run_with_retries(session, action, notify=None, base_delay_sec=1.5):\n    for attempt in range(1, session.max_retries + 1):\n        try:\n            slot = await action(session)\n            if slot is None:\n                return SlotCheckResult(session.account_id, None, False, attempt)\n            if notify is not None:\n                await notify(f"[{session.account_id}] Booked slot: {slot}")\n            return SlotCheckResult(session.account_id, slot, True, attempt)\n        except Exception as exc:\n            if attempt < session.max_retries:\n                await asyncio.sleep(base_delay_sec * (2 ** (attempt - 1)))\n    return SlotCheckResult(session.account_id, None, False, session.max_retries, error=str(exc))`
+          code: `def build_context_options(session: AccountSession) -> dict[str, object]:\n    options = {"viewport": {"width": 1366, "height": 768}, "ignore_https_errors": False}\n    if session.storage_state_path.exists():\n        options["storage_state"] = str(session.storage_state_path)\n    if session.proxy_url:\n        options["proxy"] = {"server": session.proxy_url}\n    return options\n\nasync def run_with_retries(session, action, notify=None, base_delay_sec=1.5):\n    last_error = None\n    for attempt in range(1, session.max_retries + 1):\n        try:\n            slot = await action(session)\n            if slot is None:\n                return SlotCheckResult(session.account_id, None, False, attempt)\n            if notify is not None:\n                await notify(f"[{session.account_id}] Booked slot: {slot}")\n            return SlotCheckResult(session.account_id, slot, True, attempt)\n        except Exception as exc:\n            last_error = str(exc)\n            if attempt < session.max_retries:\n                await asyncio.sleep(base_delay_sec * (2 ** (attempt - 1)))\n    return SlotCheckResult(session.account_id, None, False, session.max_retries, error=last_error)`
         },
         backtest: {
           title: "demos/strategy_backtest_engine.py",
@@ -1464,6 +1538,33 @@
       });
       runValidator(false);
 
+      function updateTabSelection(tabs, selected) {
+        tabs.forEach((tab) => {
+          const active = tab === selected;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", String(active));
+          tab.tabIndex = active ? 0 : -1;
+        });
+      }
+
+      function enableTabKeys(tabs) {
+        tabs[0].parentElement.addEventListener("keydown", (event) => {
+          const index = tabs.indexOf(event.target);
+          if (index === -1) return;
+          const targets = {
+            ArrowLeft: (index + tabs.length - 1) % tabs.length,
+            ArrowRight: (index + 1) % tabs.length,
+            Home: 0,
+            End: tabs.length - 1
+          };
+          if (!Object.hasOwn(targets, event.key)) return;
+          event.preventDefault();
+          const target = tabs[targets[event.key]];
+          target.focus();
+          target.click();
+        });
+      }
+
       // Node & Trace Inspector
       const inspTitle = document.getElementById("inspector-title");
       const inspDesc = document.getElementById("inspector-desc");
@@ -1472,6 +1573,8 @@
       const traceWrap = document.getElementById("inspector-trace-wrap");
       const traceRows = document.getElementById("trace-rows");
       const telegramPreview = document.getElementById("telegram-preview");
+      const nodeSteps = Array.from(document.querySelectorAll("[data-node]"));
+      const inspectorTabs = Array.from(document.querySelectorAll("[data-view]"));
       let selectedNode = "webhook";
       let hasSelectedNode = false;
 
@@ -1482,11 +1585,7 @@
         inspDesc.textContent = tr(d.desc, d.descRu);
         telegramPreview.hidden = key !== "telegram";
         inspCode.textContent = d.code;
-        document.querySelectorAll("[data-node]").forEach((btn) => {
-          const active = btn.dataset.node === key;
-          btn.classList.toggle("is-active", active);
-          btn.setAttribute("aria-selected", active ? "true" : "false");
-        });
+        updateTabSelection(nodeSteps, nodeSteps.find((btn) => btn.dataset.node === key));
         if (hasSelectedNode && animate) {
           triggerAnim(inspDesc, "is-swapping");
           triggerAnim(inspCode, "is-swapping");
@@ -1494,24 +1593,33 @@
         hasSelectedNode = true;
       }
 
-      document.querySelectorAll("[data-node]").forEach((btn) => {
-        btn.addEventListener("click", () => selectNode(btn.dataset.node));
-      });
-      selectNode("webhook");
+      function selectInspectorView(selected) {
+        const isNode = selected.dataset.view === "node";
+        nodeWrap.hidden = !isNode;
+        traceWrap.hidden = isNode;
+        updateTabSelection(inspectorTabs, selected);
+        triggerAnim(isNode ? nodeWrap : traceWrap, "is-swapping");
+      }
 
-      document.querySelectorAll("[data-view]").forEach((btn) => {
+      nodeSteps.forEach((btn) => {
+        btn.setAttribute("aria-controls", nodeWrap.id);
         btn.addEventListener("click", () => {
-          const isNode = btn.dataset.view === "node";
-          nodeWrap.hidden = !isNode;
-          traceWrap.hidden = isNode;
-          document.querySelectorAll("[data-view]").forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle("is-active", active);
-            b.setAttribute("aria-selected", active ? "true" : "false");
-          });
-          triggerAnim(isNode ? nodeWrap : traceWrap, "is-swapping");
+          selectNode(btn.dataset.node);
+          if (nodeWrap.hidden) selectInspectorView(inspectorTabs[0]);
         });
       });
+      enableTabKeys(nodeSteps);
+      selectNode("webhook");
+
+      inspectorTabs.forEach((btn) => {
+        const panel = btn.dataset.view === "node" ? nodeWrap : traceWrap;
+        btn.id = "inspector-tab-" + btn.dataset.view;
+        btn.setAttribute("aria-controls", panel.id);
+        panel.setAttribute("aria-labelledby", btn.id);
+        btn.addEventListener("click", () => selectInspectorView(btn));
+      });
+      enableTabKeys(inspectorTabs);
+      updateTabSelection(inspectorTabs, inspectorTabs[0]);
 
       let selectedTrace = "run2";
       let hasSelectedTrace = false;
@@ -1532,7 +1640,9 @@
           traceRows.appendChild(row);
         });
         document.querySelectorAll("[data-trace]").forEach((b) => {
-          b.classList.toggle("is-active", b.dataset.trace === key);
+          const active = b.dataset.trace === key;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
         });
         if (hasSelectedTrace && animate) {
           triggerAnim(traceRows, "is-swapping");
@@ -1545,29 +1655,54 @@
       });
       selectTrace("run2");
 
+      function bindCopyButton(button, download, success, failure) {
+        const status = document.createElement("span");
+        status.className = "visually-hidden";
+        status.setAttribute("role", "status");
+        button.after(status);
+        let resetTimer;
+        let copying = false;
+
+        button.addEventListener("click", async () => {
+          if (copying) return;
+          copying = true;
+          clearTimeout(resetTimer);
+          button.setAttribute("aria-disabled", "true");
+          button.classList.remove("is-copied");
+          try {
+            const response = await fetch(download.href);
+            if (!response.ok) throw new Error("File download failed");
+            await navigator.clipboard.writeText(await response.text());
+            button.textContent = tr(...success);
+            button.classList.add("is-copied");
+          } catch {
+            button.textContent = tr(...failure);
+          } finally {
+            copying = false;
+            button.removeAttribute("aria-disabled");
+            status.textContent = button.textContent;
+            resetTimer = setTimeout(() => {
+              button.textContent = tr(button.dataset.en, button.dataset.ru);
+              button.classList.remove("is-copied");
+              status.textContent = "";
+            }, 2400);
+          }
+        });
+        button.dataset.ru = button.textContent;
+      }
+
       const copyWfBtn = document.getElementById("copy-wf-btn");
-      copyWfBtn.addEventListener("click", async () => {
-        try {
-          const res = await fetch("workflows/triage-inbound-leads-ai.json");
-          if (!res.ok) throw new Error("Workflow download failed");
-          const txt = await res.text();
-          await navigator.clipboard.writeText(txt);
-          copyWfBtn.textContent = tr("Copied workflow JSON", "JSON скопирован");
-          copyWfBtn.classList.add("is-copied");
-          setTimeout(() => {
-            copyWfBtn.textContent = tr("Copy full workflow JSON", "Скопировать JSON");
-            copyWfBtn.classList.remove("is-copied");
-          }, 1400);
-        } catch {
-          copyWfBtn.textContent = tr("Use the download button beside this one", "Скачайте JSON соседней кнопкой");
-        }
-      });
+      bindCopyButton(copyWfBtn, copyWfBtn.nextElementSibling,
+        ["Copied workflow JSON", "JSON скопирован"],
+        ["Use the download button beside this one", "Скачайте JSON соседней кнопкой"]);
 
       // Artifact Switcher
       const artHeading = document.getElementById("artifact-heading");
       const artCode = document.getElementById("artifact-code");
       const artDl = document.getElementById("download-artifact-link");
       const copyArtBtn = document.getElementById("copy-artifact-btn");
+      const artifactTabs = Array.from(document.querySelectorAll("[data-artifact]"));
+      const artifactPanel = document.getElementById("artifact-panel");
       let hasSelectedArt = false;
 
       function selectArtifact(key) {
@@ -1576,11 +1711,9 @@
         artCode.textContent = item.code;
         artDl.setAttribute("href", item.href);
         artDl.setAttribute("download", item.dl);
-        document.querySelectorAll("[data-artifact]").forEach((b) => {
-          const active = b.dataset.artifact === key;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-selected", active ? "true" : "false");
-        });
+        const selected = artifactTabs.find((tab) => tab.dataset.artifact === key);
+        updateTabSelection(artifactTabs, selected);
+        artifactPanel.setAttribute("aria-labelledby", selected.id);
         if (hasSelectedArt) {
           triggerAnim(artHeading, "is-swapping");
           triggerAnim(artCode, "is-swapping");
@@ -1588,27 +1721,20 @@
         hasSelectedArt = true;
       }
 
-      document.querySelectorAll("[data-artifact]").forEach((btn) => {
+      artifactTabs.forEach((btn) => {
+        btn.id = "artifact-tab-" + btn.dataset.artifact;
+        btn.setAttribute("aria-controls", artifactPanel.id);
         btn.addEventListener("click", () => selectArtifact(btn.dataset.artifact));
       });
+      enableTabKeys(artifactTabs);
       document.querySelectorAll("[data-jump-artifact]").forEach((link) => {
         link.addEventListener("click", () => selectArtifact(link.dataset.jumpArtifact));
       });
       selectArtifact("playwright");
 
-      copyArtBtn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(artCode.textContent);
-          copyArtBtn.textContent = tr("Copied", "Скопировано");
-          copyArtBtn.classList.add("is-copied");
-          setTimeout(() => {
-            copyArtBtn.textContent = tr("Copy file", "Скопировать");
-            copyArtBtn.classList.remove("is-copied");
-          }, 1400);
-        } catch {
-          copyArtBtn.textContent = tr("Copy failed", "Не удалось скопировать");
-        }
-      });
+      bindCopyButton(copyArtBtn, artDl,
+        ["Copied", "Скопировано"],
+        ["Download the file instead", "Скачайте файл соседней кнопкой"]);
 
       function setLanguage(next) {
         demoFields.forEach((field) => {
@@ -1621,16 +1747,24 @@
         languageToggle.textContent = tr("RU", "EN");
         languageToggle.lang = tr("ru", "en");
         languageToggle.setAttribute("aria-label", tr("Переключить на русский", "Switch to English"));
+        updateThemeToggle();
         runValidator(false);
         selectNode(selectedNode, false);
         selectTrace(selectedTrace, false);
       }
 
+      const supportedLanguages = ["ru", "en"];
+      const browserLanguage = (navigator.languages.length ? navigator.languages : [navigator.language])
+        .map((locale) => locale.toLowerCase().split("-")[0])
+        .find((locale) => supportedLanguages.includes(locale));
+      let initialLanguage = browserLanguage || "en";
       try {
-        if (localStorage.getItem("portfolio-language") === "en") setLanguage("en");
+        const savedLanguage = localStorage.getItem("portfolio-language");
+        if (supportedLanguages.includes(savedLanguage)) initialLanguage = savedLanguage;
       } catch {
-        // Language switching still works when storage is unavailable.
+        // Use the browser language when storage is unavailable.
       }
+      setLanguage(initialLanguage);
       languageToggle.addEventListener("click", () => {
         setLanguage(tr("ru", "en"));
         try {
