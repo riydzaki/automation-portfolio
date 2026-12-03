@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>n8n Workflows &amp; Python Automation Portfolio</title>
+  <title data-en="Ivan | n8n automation and Python development">Иван | Автоматизация n8n и разработка на Python</title>
   <link rel="icon" href="data:," />
   <style>
     :root {
@@ -750,7 +750,54 @@
       color: var(--accent-border);
     }
 
+    .artifact-file,
+    #artifact-heading {
+      overflow-wrap: anywhere;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .services-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .telegram-preview {
+      margin-bottom: 12px;
+    }
+
+    .telegram-message {
+      display: grid;
+      gap: 4px;
+      width: fit-content;
+      padding: 12px 16px;
+      background: #171a22;
+      border: 1px solid var(--border-panel);
+      border-radius: 12px 12px 12px 3px;
+      overflow-wrap: anywhere;
+    }
+
+    .final-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .final-cta p {
+      margin: 0;
+    }
+
     @media (max-width: 1100px) {
+      .nav-links {
+        gap: 12px;
+      }
+
       .pipeline-track {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
@@ -769,13 +816,19 @@
       }
     }
 
+    @media (max-width: 760px) {
+      .nav-links {
+        display: none;
+      }
+
+      .topbar-inner {
+        gap: 8px;
+      }
+    }
+
     @media (max-width: 640px) {
       .container {
         padding: 0 16px;
-      }
-
-      .nav-links {
-        display: none;
       }
 
       .site-id {
@@ -794,6 +847,10 @@
     }
 
     @media (max-width: 480px) {
+      .site-id {
+        white-space: normal;
+      }
+
       .pipeline-track {
         grid-template-columns: 1fr;
       }
@@ -882,17 +939,21 @@
   </script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to content</a>
+  <a href="#main-content" class="skip-link" data-en="Skip to content">К содержанию</a>
 
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="#top" class="site-id">n8n <span>/</span> Python Automation</a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#pipeline">Pipeline</a>
-        <a href="#code">Source modules</a>
-        <a href="#handoff">Handoff</a>
+      <a href="#top" class="site-id"><b data-en="Ivan">Иван</b> <span>/</span> n8n + Python</a>
+      <nav class="nav-links" aria-label="Основная навигация" data-en-label="Primary">
+        <a href="#services" data-en="Services">Услуги</a>
+        <a href="#pipeline" data-en="Demo">Демо</a>
+        <a href="#code" data-en="Source modules">Исходники</a>
+        <a href="#handoff" data-en="Handoff">Запуск</a>
       </nav>
-      <a class="btn-primary" href="workflows/triage-inbound-leads-ai.json" download="triage-inbound-leads-ai.json">Download n8n JSON</a>
+      <div class="topbar-actions">
+        <button class="tab-btn" id="language-toggle" type="button" lang="en" aria-label="Switch to English">EN</button>
+        <a class="btn-primary" href="https://t.me/riydzakidev" target="_blank" rel="noopener noreferrer" data-en="Message on Telegram">Написать в Telegram</a>
+      </div>
     </div>
   </header>
 
@@ -900,39 +961,62 @@
     <section class="hero" id="top">
       <div class="container hero-grid">
         <div>
-          <h1 class="hero-rise" style="--delay: 0ms;">Lead triage workflows and Python workers.</h1>
-          <p class="hero-lead hero-rise" style="--delay: 55ms;">
-            Test the webhook payload guard directly in your browser, inspect two verified n8n test runs, or download the source files for your own server.
-          </p>
+          <h1 class="hero-rise" style="--delay: 0ms;" data-en="Lead routing, web scraping and Telegram bots">Автоматизирую обработку заявок. Пишу парсеры и Telegram-ботов</h1>
+          <p class="hero-lead hero-rise" style="--delay: 55ms;" data-en="I connect your website to your CRM and Telegram so leads reach the sales team. I work with n8n, Python and Playwright and can build an MVP to test a new process.">Подключаю сайт к CRM и Telegram, чтобы заявки с формы сразу попадали к менеджеру. Работаю с n8n, Python и Playwright. Если нужно проверить идею, могу собрать MVP.</p>
           <div class="hero-actions hero-rise" style="--delay: 105ms;">
-            <a class="btn-primary" href="#pipeline">Test webhook guard</a>
-            <a class="btn-secondary" href="#code">Browse Python source</a>
+            <a class="btn-primary" href="#pipeline" data-en="Try the lead demo">Попробовать демо</a>
+            <a class="btn-secondary" href="#code" data-en="Browse source files">Открыть исходники</a>
           </div>
         </div>
 
-        <div class="ledger hero-rise" style="--delay: 85ms;" aria-label="Included deliverables">
+        <div class="ledger hero-rise" style="--delay: 85ms;" aria-label="Примеры работ" data-en-label="Included deliverables">
           <div class="ledger-head">
-            <span>Deliverables on this page</span>
-            <span class="tabular">4 verified files</span>
+            <span data-en="Work samples">Примеры работ</span>
+            <span class="tabular" data-en="4 files">4 файла</span>
           </div>
           <div class="ledger-list">
             <a class="ledger-link hero-rise" style="--delay: 140ms;" href="#pipeline">
               <span class="ledger-name">triage-inbound-leads-ai.json</span>
-              <span class="ledger-meta">13 nodes / 2 test runs</span>
+              <span class="ledger-meta" data-en="13 nodes / 2 demo scenarios">13 нод / 2 сценария</span>
             </a>
             <a class="ledger-link hero-rise" style="--delay: 185ms;" href="#code" data-jump-artifact="err">
               <span class="ledger-name">notify-telegram-on-error.json</span>
-              <span class="ledger-meta">Error Trigger</span>
+              <span class="ledger-meta" data-en="Error Trigger">Алерты об ошибках</span>
             </a>
             <a class="ledger-link hero-rise" style="--delay: 230ms;" href="#code" data-jump-artifact="playwright">
               <span class="ledger-name">playwright_booking_bot.py</span>
-              <span class="ledger-meta">2 unit tests pass</span>
+              <span class="ledger-meta" data-en="2 unit tests pass">2 автотеста пройдены</span>
             </a>
             <a class="ledger-link hero-rise" style="--delay: 275ms;" href="#code" data-jump-artifact="backtest">
               <span class="ledger-name">strategy_backtest_engine.py</span>
-              <span class="ledger-meta">1 unit test passes</span>
+              <span class="ledger-meta" data-en="1 unit test passes">1 автотест пройден</span>
             </a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 data-en="Services">Что делаю под ключ</h2>
+        </div>
+        <div class="handoff-grid services-grid">
+          <article class="handoff-col reveal">
+            <h3 data-en="n8n and AI automation">n8n и ИИ-автоматизация</h3>
+            <p data-en="Qualify leads with an LLM, connect your website, CRM, spreadsheets and Telegram, and get error alerts.">Разбираю заявки через LLM, связываю сайт, CRM, таблицы и Telegram. Настраиваю уведомления об ошибках.</p>
+            <p class="mono" data-en="Small workflows take 2–3 days">Простой сценарий занимает 2–3 дня</p>
+          </article>
+          <article class="handoff-col reveal" style="--delay: 55ms;">
+            <h3 data-en="Scrapers and browser bots">Парсеры и браузерные боты</h3>
+            <p data-en="Collect data from marketplaces and directories, monitor prices, and manage proxies and saved sessions with Python and Playwright.">Собираю данные с площадок и каталогов, отслеживаю цены. Настраиваю прокси и сохранение сессий на Python и Playwright.</p>
+            <p class="mono" data-en="From 2 days">От 2 дней</p>
+          </article>
+          <article class="handoff-col reveal" style="--delay: 110ms;">
+            <h3 data-en="Telegram bots and rapid MVPs">Telegram-боты и быстрые MVP</h3>
+            <p data-en="I build bots that take requests, accept payments or send alerts. I also make small web tools for internal tasks.">Делаю ботов для заявок, оплат и уведомлений. Для внутренних задач могу собрать небольшой веб-инструмент.</p>
+            <p class="mono" data-en="From 2 days">От 2 дней</p>
+          </article>
         </div>
       </div>
     </section>
@@ -940,76 +1024,74 @@
     <section class="section section-band" id="pipeline">
       <div class="container">
         <div class="section-head reveal">
-          <h2>How the inbound lead workflow runs</h2>
-          <p class="section-lead">
-            Select any stage along the path to read its real node settings, or edit the test form below to see bad inputs blocked before calling OpenAI.
-          </p>
+          <h2 data-en="Demo: website lead triage">Демо обработки заявок с сайта</h2>
+          <p class="section-lead" data-en="The workflow rejects invalid leads before spending tokens on an OpenAI request. When a lead is marked as high priority, the sales team gets its details and a draft reply in Telegram.">Если в заявке не хватает данных, сценарий отклоняет её до запроса в OpenAI и не тратит токены. По срочной заявке менеджер получает в Telegram контакт клиента и черновик ответа.</p>
         </div>
 
-        <div class="pipeline-track" role="tablist" aria-label="Lead triage workflow stages">
+        <div class="pipeline-track" role="tablist" aria-label="Этапы разбора заявки" data-en-label="Lead triage workflow stages">
           <button class="step-btn reveal is-active" style="--delay: 0ms;" type="button" role="tab" aria-selected="true" data-node="webhook">
-            <span class="step-idx tabular">Step 01</span>
+            <span class="step-idx tabular" data-en="Step 01">Шаг 01</span>
             <span class="step-title">Webhook POST</span>
           </button>
           <button class="step-btn reveal" style="--delay: 30ms;" type="button" role="tab" aria-selected="false" data-node="validator">
-            <span class="step-idx tabular">Step 02</span>
-            <span class="step-title">Schema Guard</span>
+            <span class="step-idx tabular" data-en="Step 02">Шаг 02</span>
+            <span class="step-title" data-en="Schema Guard">Проверка данных</span>
           </button>
           <button class="step-btn reveal" style="--delay: 60ms;" type="button" role="tab" aria-selected="false" data-node="agent">
-            <span class="step-idx tabular">Step 03</span>
-            <span class="step-title">AI Lead Scorer</span>
+            <span class="step-idx tabular" data-en="Step 03">Шаг 03</span>
+            <span class="step-title" data-en="AI Lead Scorer">Оценка заявки ИИ</span>
           </button>
           <button class="step-btn reveal" style="--delay: 90ms;" type="button" role="tab" aria-selected="false" data-node="switch">
-            <span class="step-idx tabular">Step 04</span>
-            <span class="step-title">Priority Switch</span>
+            <span class="step-idx tabular" data-en="Step 04">Шаг 04</span>
+            <span class="step-title" data-en="Priority Switch">Маршрут по приоритету</span>
           </button>
           <button class="step-btn reveal" style="--delay: 120ms;" type="button" role="tab" aria-selected="false" data-node="telegram">
-            <span class="step-idx tabular">Step 05</span>
-            <span class="step-title">Telegram Alert</span>
+            <span class="step-idx tabular" data-en="Step 05">Шаг 05</span>
+            <span class="step-title" data-en="Telegram Alert">Алерт в Telegram</span>
           </button>
           <button class="step-btn reveal" style="--delay: 150ms;" type="button" role="tab" aria-selected="false" data-node="errwf">
-            <span class="step-idx tabular">Safety Net</span>
-            <span class="step-title">Error Workflow</span>
+            <span class="step-idx tabular" data-en="Safety Net">Сбои</span>
+            <span class="step-title" data-en="Error Workflow">Обработка ошибок</span>
           </button>
         </div>
 
         <div class="workbench">
           <div class="panel reveal" style="--delay: 60ms;">
             <div class="panel-bar">
-              <h3>Live webhook payload validator</h3>
+              <h3 data-en="Live webhook payload validator">Проверка данных Webhook</h3>
               <div class="tab-row">
-                <button class="tab-btn" type="button" id="preset-valid">Load hot lead</button>
-                <button class="tab-btn" type="button" id="preset-bad">Load invalid payload</button>
+                <button class="tab-btn" type="button" id="preset-valid" data-en="Load hot lead">Загрузить целевую заявку</button>
+                <button class="tab-btn" type="button" id="preset-bad" data-en="Load invalid payload">Загрузить битую заявку</button>
               </div>
             </div>
 
             <div class="form-grid">
               <div class="field">
-                <label for="lead-name">name (required)</label>
-                <input id="lead-name" type="text" value="Alex Rivera" />
+                <label for="lead-name" data-en="name (required)">Имя (обязательно)</label>
+                <input id="lead-name" type="text" data-demo-en="Alex Example" value="Алексей Примеров" />
               </div>
               <div class="field">
-                <label for="lead-contact">contact (min 3 chars)</label>
-                <input id="lead-contact" type="text" value="+15550192834" />
+                <label for="lead-contact" data-en="contact (min 3 chars)">Контакт (от 3 символов)</label>
+                <input id="lead-contact" type="text" value="demo-lead@example.com" />
               </div>
               <div class="field">
-                <label for="lead-source">source (allowed enum)</label>
+                <label for="lead-source" data-en="source (allowed enum)">Канал заявки</label>
                 <select id="lead-source">
                   <option value="missed_call_sms" selected>missed_call_sms</option>
                   <option value="web_form">web_form</option>
                   <option value="telegram">telegram</option>
                   <option value="marketplace">marketplace</option>
-                  <option value="unknown_channel">unknown_channel (invalid)</option>
+                  <option value="unknown_channel" data-en="unknown_channel (invalid)">unknown_channel (недопустимый)</option>
                 </select>
               </div>
               <div class="field full">
-                <label for="lead-message">message (min 5 chars)</label>
-                <textarea id="lead-message">Need a quote for 3 excavator attachments delivered to Dallas next week.</textarea>
+                <label for="lead-message" data-en="message (min 5 chars)">Сообщение (от 5 символов)</label>
+                <textarea id="lead-message" data-demo-en="I need to send website leads to CRM and Telegram.">Нужно отправлять заявки с сайта в CRM и Telegram.</textarea>
               </div>
             </div>
 
             <div class="status-banner" id="val-banner">
-              <span id="val-banner-text">Payload passes schema guard and proceeds to OpenAI scoring.</span>
+              <span id="val-banner-text" data-en="Payload passes schema guard and proceeds to OpenAI scoring.">Данные прошли проверку и готовы к оценке в OpenAI.</span>
               <span class="status-tag tabular" id="val-status-tag">HTTP 200</span>
             </div>
 
@@ -1018,25 +1100,37 @@
 
           <div class="panel reveal" style="--delay: 120ms;">
             <div class="panel-bar">
-              <h3 id="inspector-title">Step 01: Webhook POST</h3>
-              <div class="tab-row" role="tablist" aria-label="Inspector view">
-                <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-view="node">Node config</button>
-                <button class="tab-btn" type="button" role="tab" aria-selected="false" data-view="trace">Test run trace</button>
+              <h3 id="inspector-title" data-en="Step 01: Webhook POST">Шаг 01: Webhook POST</h3>
+              <div class="tab-row" role="tablist" aria-label="Режим просмотра" data-en-label="Inspector view">
+                <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-view="node" data-en="Node config">Настройки ноды</button>
+                <button class="tab-btn" type="button" role="tab" aria-selected="false" data-view="trace" data-en="Demo trace">Ход тестового прогона</button>
               </div>
             </div>
             <p id="inspector-desc"></p>
             <div id="inspector-node-wrap">
               <pre class="code-block" id="inspector-code" style="max-height: 310px;"></pre>
+              <div class="telegram-preview" id="telegram-preview" hidden>
+                <p class="mono" data-en="Telegram alert preview">Пример уведомления в Telegram</p>
+                <div class="telegram-message">
+                  <strong>HOT LEAD (missed_call_sms)</strong>
+                  <span data-en="Name: Alex Example">Имя: Алексей Примеров</span>
+                  <span data-en="Contact: demo-lead@example.com">Контакт: demo-lead@example.com</span>
+                  <span data-en="Intent: Request a quote">Цель: запросить смету</span>
+                  <span data-en="Summary: Wants to send website leads to CRM and Telegram.">Суть: нужно отправлять заявки с сайта в CRM и Telegram.</span>
+                  <span data-en="Draft reply: What CRM do you use?">Черновик ответа: какую CRM вы используете?</span>
+                </div>
+              </div>
             </div>
             <div id="inspector-trace-wrap" hidden>
               <div class="tab-row" style="margin-bottom: 10px;">
-                <button class="tab-btn is-active" type="button" data-trace="run2">Run #2 (200 OK)</button>
-                <button class="tab-btn" type="button" data-trace="run1">Run #1 (400 Guard)</button>
+                <button class="tab-btn is-active" type="button" data-trace="run2" data-en="Run #2 (200 OK)">Прогон №2 (HTTP 200)</button>
+                <button class="tab-btn" type="button" data-trace="run1" data-en="Run #1 (400 Guard)">Прогон №1 (HTTP 400)</button>
               </div>
               <div class="trace-list" id="trace-rows"></div>
             </div>
             <div class="tab-row">
-              <button class="btn-secondary" type="button" id="copy-wf-btn">Copy full workflow JSON</button>
+              <button class="btn-secondary" type="button" id="copy-wf-btn" data-en="Copy full workflow JSON">Скопировать JSON</button>
+              <a class="btn-secondary" href="workflows/triage-inbound-leads-ai.json" download="triage-inbound-leads-ai.json" data-en="Download n8n JSON">Скачать n8n JSON</a>
             </div>
           </div>
         </div>
@@ -1046,28 +1140,29 @@
     <section class="section" id="code">
       <div class="container">
         <div class="section-head reveal">
-          <h2>Error workflow and Python workers</h2>
-          <p class="section-lead">
-            Every source module solves one operational requirement and carries its own automated check.
-          </p>
+          <h2 data-en="Python scripts and n8n workflows">Исходники на Python и n8n</h2>
+          <p class="section-lead" data-en="Open a file to preview the code or download it.">Выберите файл, чтобы посмотреть код или скачать его целиком.</p>
         </div>
 
         <div class="code-split">
-          <div class="trace-list" role="tablist" aria-label="Source artifacts">
+          <div class="trace-list" role="tablist" aria-label="Файлы с исходниками" data-en-label="Source artifacts">
             <button class="artifact-btn reveal is-active" style="--delay: 0ms;" type="button" role="tab" aria-selected="true" data-artifact="playwright">
+              <strong data-en="Browser booking bot">Браузерный бот для бронирования</strong>
               <span class="artifact-file">demos/playwright_booking_bot.py</span>
-              <span class="artifact-why">Runs isolated browser sessions with dedicated proxies, saved cookie state, and retry backoff so one expired session never drops sibling client accounts.</span>
-              <span class="artifact-check">Verified: 2 unit tests pass</span>
+              <span class="artifact-why" data-en="Each account has its own browser session, proxy settings and saved sign-in state. The bot waits before retrying after an error.">Для каждого аккаунта бот запускает отдельную сессию со своими настройками прокси и сохранённым входом. При сбое ждёт и пробует снова.</span>
+              <span class="artifact-check" data-en="Verified: 2 unit tests pass">Пройдены 2 автотеста</span>
             </button>
             <button class="artifact-btn reveal" style="--delay: 55ms;" type="button" role="tab" aria-selected="false" data-artifact="backtest">
+              <strong data-en="Strategy backtester">Проверка стратегии на истории</strong>
               <span class="artifact-file">demos/strategy_backtest_engine.py</span>
-              <span class="artifact-why">Replays historical price or odds ticks sequentially with capped fractional Kelly sizing and tracks peak-to-trough drawdown.</span>
-              <span class="artifact-check">Verified: 1 unit test passes</span>
+              <span class="artifact-why" data-en="Replays historical price or odds ticks sequentially with capped fractional Kelly sizing and tracks peak-to-trough drawdown.">Проверяет стратегию на истории цен или коэффициентов. Ограничивает размер ставки по дробному критерию Келли и считает просадку.</span>
+              <span class="artifact-check" data-en="Verified: 1 unit test passes">Пройден 1 автотест</span>
             </button>
             <button class="artifact-btn reveal" style="--delay: 110ms;" type="button" role="tab" aria-selected="false" data-artifact="err">
+              <strong data-en="Workflow error alerts">Уведомления о сбоях</strong>
               <span class="artifact-file">workflows/notify-telegram-on-error.json</span>
-              <span class="artifact-why">Catches unhandled timeouts or failures from any linked n8n workflow and sends the failed node name, error text, and run URL to Telegram.</span>
-              <span class="artifact-check">Verified: n8n schema valid</span>
+              <span class="artifact-why" data-en="Catches unhandled timeouts or failures from any linked n8n workflow and sends the failed node name, error text, and run URL to Telegram.">Перехватывает необработанные сбои в подключённых сценариях n8n и отправляет в Telegram имя ноды, текст ошибки и ссылку на запуск.</span>
+              <span class="artifact-check" data-en="n8n JSON export">Экспорт n8n в JSON</span>
             </button>
           </div>
 
@@ -1075,8 +1170,8 @@
             <div class="panel-bar">
               <h3 class="mono" id="artifact-heading" style="font-size: 1rem;">demos/playwright_booking_bot.py</h3>
               <div class="tab-row">
-                <button class="tab-btn" type="button" id="copy-artifact-btn">Copy file</button>
-                <a class="tab-btn" id="download-artifact-link" href="demos/playwright_booking_bot.py" download="playwright_booking_bot.py" style="display: inline-flex; align-items: center; text-decoration: none;">Download</a>
+                <button class="tab-btn" type="button" id="copy-artifact-btn" data-en="Copy file">Скопировать</button>
+                <a class="tab-btn" id="download-artifact-link" href="demos/playwright_booking_bot.py" download="playwright_booking_bot.py" style="display: inline-flex; align-items: center; text-decoration: none;" data-en="Download">Скачать</a>
               </div>
             </div>
             <pre class="code-block" id="artifact-code" style="max-height: none;"></pre>
@@ -1088,30 +1183,32 @@
     <section class="section section-band" id="handoff" style="border-bottom: 1px solid var(--border-panel);">
       <div class="container">
         <div class="section-head reveal">
-          <h2>What you plug in before going live</h2>
-          <p class="section-lead">
-            Nothing sensitive is stored inside the exported files. To activate the n8n workflows on your instance, wire your own keys once.
-          </p>
+          <h2 data-en="Deployment and handoff">Как проходит передача и запуск</h2>
+          <p class="section-lead" data-en="I deploy on your server. You keep control of your API keys and tokens.">Разворачиваю автоматизацию на вашем сервере. API-ключи и токены остаются у вас.</p>
         </div>
 
         <div class="handoff-grid">
           <div class="handoff-col reveal" style="--delay: 0ms;">
-            <h3>Credentials you bind in n8n</h3>
-            <p>Each external service node uses n8n credential placeholders rather than text fields.</p>
+            <h3 data-en="Connecting the demo workflow">Что подключаем для этого сценария</h3>
+            <p data-en="Add the API key and bot token to the n8n credential store.">Ключ API и токен бота добавляем в хранилище учётных данных n8n.</p>
             <ul>
-              <li>OpenAI API key on the scoring and schema-fixer nodes</li>
-              <li>Telegram Bot token from BotFather on the sales alert and error nodes</li>
-              <li>Target Telegram chat ID replacing the placeholder parameter</li>
+              <li data-en="OpenAI API key on the scoring and schema-fixer nodes">Ключ OpenAI для оценки заявок и исправления формата ответа</li>
+              <li data-en="Telegram Bot token from BotFather on the sales alert and error nodes">Токен Telegram-бота для заявок и уведомлений об ошибках</li>
+              <li data-en="Target Telegram chat ID replacing the placeholder parameter">ID чата Telegram, куда приходят уведомления</li>
             </ul>
           </div>
           <div class="handoff-col reveal" style="--delay: 70ms;">
-            <h3>Checks included in this workspace</h3>
-            <p>Both the n8n exports and the Python modules can be re-verified locally without external API calls.</p>
+            <h3 data-en="What you get">Что передаю</h3>
+            <p data-en="A clean JSON export, source files, automated tests and a short setup guide.">Чистый экспорт JSON, исходники, автотесты и короткую инструкцию по запуску.</p>
             <ul>
-              <li>Pinned n8n test runs covering HTTP 200 and HTTP 400 branches</li>
-              <li>Python unittest suite covering retry recovery, proxy options, and drawdown math</li>
+              <li data-en="The demo shows what happens on the HTTP 200 and HTTP 400 paths.">В демо можно посмотреть, как сценарий отвечает на корректную и ошибочную заявку (HTTP 200 и HTTP 400).</li>
+              <li data-en="Python tests cover retries, proxy settings and drawdown.">Тесты на Python проверяют повторные попытки, настройки прокси и расчёт просадки.</li>
             </ul>
           </div>
+        </div>
+        <div class="handoff-col final-cta reveal">
+          <p data-en="Tell me what you do by hand and what should happen automatically. I’ll estimate the time and cost.">Напишите, что сейчас делаете вручную и какой результат нужен. Прикину срок и бюджет.</p>
+          <a class="btn-primary" href="https://t.me/riydzakidev" target="_blank" rel="noopener noreferrer" data-en="Message on Telegram">Написать в Telegram</a>
         </div>
       </div>
     </section>
@@ -1119,17 +1216,31 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>Exported from n8n Workflow SDK and tested with Python 3.14 unittest.</span>
-      <a href="#top">Back to top</a>
+      <span data-en="Ivan · n8n and Python automation">Иван · Автоматизация на n8n и Python</span>
+      <a href="#top" data-en="Back to top">Наверх</a>
     </div>
   </footer>
 
   <script>
     (function () {
+      const languageToggle = document.getElementById("language-toggle");
+      const localizedText = Array.from(document.querySelectorAll("[data-en]"), (el) => ({
+        el, ru: el.textContent, en: el.dataset.en
+      }));
+      const localizedLabels = Array.from(document.querySelectorAll("[data-en-label]"), (el) => ({
+        el, ru: el.getAttribute("aria-label"), en: el.dataset.enLabel
+      }));
+      let language = "ru";
+      function tr(en, ru) {
+        return language === "en" ? en : ru;
+      }
+
       const NODE_DATA = {
         webhook: {
           title: "Step 01: Webhook POST",
+          titleRu: "Шаг 01: Webhook POST",
           desc: "Listens on POST /webhook/inbound-lead and hands status codes (200, 400, 502) to downstream Respond nodes instead of always returning 200.",
+          descRu: "Принимает POST на /webhook/inbound-lead. Следующие ноды возвращают HTTP 200, 400 или 502 по результату обработки.",
           code: JSON.stringify({
             node: "n8n-nodes-base.webhook (v2.2)",
             httpMethod: "POST",
@@ -1139,12 +1250,16 @@
         },
         validator: {
           title: "Step 02: Schema Guard",
+          titleRu: "Шаг 02: Проверка данных",
           desc: "Runs inline JS validation inside a Set node before any paid LLM call. Rejects empty names, short messages, or unknown channels with HTTP 400.",
+          descRu: "Проверяет данные в ноде Set до платного запроса к LLM. Пустое имя, короткое сообщение или неизвестный канал дают HTTP 400.",
           code: `// Exact guard inside Validate Lead Payload\nconst REQUIRED = ["name", "contact", "message", "source"];\nif (errors.length > 0) {\n  return { valid: false, details, requiredSchema };\n}`
         },
         agent: {
           title: "Step 03: AI Lead Scorer",
+          titleRu: "Шаг 03: Оценка заявки ИИ",
           desc: "Classifies lead priority (hot, warm, cold) and drafts a short first reply using gpt-4o-mini at temperature 0.1 with autoFix JSON parsing and HTTP 502 fallback.",
+          descRu: "Определяет приоритет заявки (hot, warm, cold) и готовит черновик ответа через gpt-4o-mini. Исправляет формат JSON, при сбое возвращает HTTP 502.",
           code: JSON.stringify({
             node: "@n8n/n8n-nodes-langchain.agent (v3.1)",
             model: "gpt-4o-mini (temp 0.1)",
@@ -1155,7 +1270,9 @@
         },
         switch: {
           title: "Step 04: Priority Switch",
+          titleRu: "Шаг 04: Маршрут по приоритету",
           desc: "Routes hot leads to Telegram escalation and sends warm or cold leads straight to HTTP 200, with an extra fallback branch so unexpected outputs never drop silently.",
+          descRu: "Целевые заявки отправляет в Telegram. Для остальных, включая неожиданный приоритет, возвращает HTTP 200.",
           code: JSON.stringify({
             node: "n8n-nodes-base.switch (v3.5)",
             rules: ["hot -> Notify Sales in Telegram", "warm -> Return 200", "cold_or_other (fallback) -> Return 200"]
@@ -1163,12 +1280,16 @@
         },
         telegram: {
           title: "Step 05: Telegram Alert",
+          titleRu: "Шаг 05: Алерт в Telegram",
           desc: "Posts qualified hot lead details and draft reply to the sales team chat with n8n attribution turned off and 3x retry backoff on network errors.",
+          descRu: "Отправляет в чат отдела продаж данные целевой заявки и черновик ответа. При сетевой ошибке повторяет отправку, всего до трёх попыток.",
           code: `HOT LEAD ({{ source }})\nName: {{ name }}\nContact: {{ contact }}\nIntent: {{ intent }}\nSummary: {{ summary }}`
         },
         errwf: {
           title: "Safety Net: Error Workflow",
+          titleRu: "Сбои: обработка ошибок",
           desc: "Separate Error Trigger workflow that catches timeouts or crashes outside node branches and sends the workflow name, failed node, and execution URL to Telegram.",
+          descRu: "Отдельный сценарий Error Trigger ловит тайм-ауты и необработанные сбои. В Telegram приходят имя сценария, нода с ошибкой и ссылка на запуск.",
           code: JSON.stringify({
             trigger: "n8n-nodes-base.errorTrigger (v1)",
             action: "n8n-nodes-base.telegram (sendMessage, retryOnFail: 3)",
@@ -1179,20 +1300,38 @@
 
       const TRACES = {
         run2: [
-          { name: "Receive Inbound Lead", tag: "pinned", ms: "0 ms" },
+          { name: "Receive Inbound Lead", tag: "sample", ms: "0 ms" },
           { name: "Validate Lead Payload", tag: "valid: true", ms: "2 ms" },
           { name: "If Payload Valid", tag: "true branch", ms: "1 ms" },
-          { name: "Score Lead with AI", tag: "pinned (hot)", ms: "0 ms" },
+          { name: "Score Lead with AI", tag: "sample (hot)", ms: "0 ms" },
           { name: "Route by Priority", tag: "hot case", ms: "6 ms" },
-          { name: "Notify Sales in Telegram", tag: "pinned", ms: "1 ms" },
+          { name: "Notify Sales in Telegram", tag: "sample", ms: "1 ms" },
           { name: "Return 200 Lead Result", tag: "HTTP 200", ms: "8 ms" }
         ],
         run1: [
-          { name: "Receive Inbound Lead", tag: "pinned", ms: "0 ms" },
+          { name: "Receive Inbound Lead", tag: "sample", ms: "0 ms" },
           { name: "Validate Lead Payload", tag: "valid: false", ms: "24 ms" },
           { name: "If Payload Valid", tag: "false branch", ms: "4 ms" },
           { name: "Return 400 Validation Error", tag: "HTTP 400", ms: "6 ms" }
         ]
+      };
+
+      const TRACE_RU = {
+        "Receive Inbound Lead": "Приём заявки",
+        "Validate Lead Payload": "Проверка данных",
+        "If Payload Valid": "Проверка результата",
+        "Score Lead with AI": "Оценка заявки ИИ",
+        "Route by Priority": "Маршрут по приоритету",
+        "Notify Sales in Telegram": "Алерт в Telegram",
+        "Return 200 Lead Result": "Ответ с результатом",
+        "Return 400 Validation Error": "Ответ с ошибкой проверки",
+        "sample": "пример",
+        "valid: true": "данные корректны",
+        "true branch": "проверка пройдена",
+        "sample (hot)": "пример (высокий приоритет)",
+        "hot case": "целевая заявка",
+        "valid: false": "данные отклонены",
+        "false branch": "проверка не пройдена"
       };
 
       const ARTIFACTS = {
@@ -1251,6 +1390,9 @@
       const valText = document.getElementById("val-banner-text");
       const valTag = document.getElementById("val-status-tag");
       const valOut = document.getElementById("val-output");
+      const demoFields = [nameIn, msgIn].map((el) => ({
+        el, ru: el.defaultValue, en: el.dataset.demoEn
+      }));
       let lastIsError = null;
 
       function runValidator(forcePulse) {
@@ -1277,7 +1419,7 @@
         const isErr = errors.length > 0;
         if (!isErr) {
           valBanner.classList.remove("is-error");
-          valText.textContent = "Valid payload. Proceeds to AI Lead Scorer and returns HTTP 200.";
+          valText.textContent = tr("Valid payload. Ready for AI scoring.", "Данные прошли проверку и готовы к оценке в OpenAI.");
           valTag.textContent = "HTTP 200";
           valOut.textContent = JSON.stringify({
             valid: true,
@@ -1288,7 +1430,10 @@
           const details = {};
           errors.forEach((e) => { details[e.p] = e.m; });
           valBanner.classList.add("is-error");
-          valText.textContent = "Blocked before OpenAI call (" + errors.length + " validation issues).";
+          valText.textContent = tr(
+            "Blocked before OpenAI call. Errors: " + errors.length + ".",
+            "Заявка отклонена до вызова OpenAI. Ошибок: " + errors.length + "."
+          );
           valTag.textContent = "HTTP 400";
           valOut.textContent = JSON.stringify({
             error: "validation_error",
@@ -1305,17 +1450,16 @@
 
       [nameIn, contactIn, sourceIn, msgIn].forEach((el) => el.addEventListener("input", () => runValidator(false)));
       document.getElementById("preset-valid").addEventListener("click", () => {
-        nameIn.value = "Alex Rivera";
-        contactIn.value = "+15550192834";
+        demoFields.forEach(({ el, ru, en }) => { el.value = tr(en, ru); });
+        contactIn.value = "demo-lead@example.com";
         sourceIn.value = "missed_call_sms";
-        msgIn.value = "Need a quote for 3 excavator attachments delivered to Dallas next week.";
         runValidator(true);
       });
       document.getElementById("preset-bad").addEventListener("click", () => {
         nameIn.value = "";
-        contactIn.value = "+15550192834";
+        contactIn.value = "demo-lead@example.com";
         sourceIn.value = "unknown_channel";
-        msgIn.value = "hi";
+        msgIn.value = "ok";
         runValidator(true);
       });
       runValidator(false);
@@ -1327,19 +1471,23 @@
       const nodeWrap = document.getElementById("inspector-node-wrap");
       const traceWrap = document.getElementById("inspector-trace-wrap");
       const traceRows = document.getElementById("trace-rows");
+      const telegramPreview = document.getElementById("telegram-preview");
+      let selectedNode = "webhook";
       let hasSelectedNode = false;
 
-      function selectNode(key) {
+      function selectNode(key, animate = true) {
+        selectedNode = key;
         const d = NODE_DATA[key];
-        inspTitle.textContent = d.title;
-        inspDesc.textContent = d.desc;
+        inspTitle.textContent = tr(d.title, d.titleRu);
+        inspDesc.textContent = tr(d.desc, d.descRu);
+        telegramPreview.hidden = key !== "telegram";
         inspCode.textContent = d.code;
         document.querySelectorAll("[data-node]").forEach((btn) => {
           const active = btn.dataset.node === key;
           btn.classList.toggle("is-active", active);
           btn.setAttribute("aria-selected", active ? "true" : "false");
         });
-        if (hasSelectedNode) {
+        if (hasSelectedNode && animate) {
           triggerAnim(inspDesc, "is-swapping");
           triggerAnim(inspCode, "is-swapping");
         }
@@ -1365,26 +1513,28 @@
         });
       });
 
+      let selectedTrace = "run2";
       let hasSelectedTrace = false;
-      function selectTrace(key) {
+      function selectTrace(key, animate = true) {
+        selectedTrace = key;
         traceRows.innerHTML = "";
         TRACES[key].forEach((step) => {
           const row = document.createElement("div");
           row.className = "trace-row";
           const left = document.createElement("span");
-          left.textContent = step.name;
+          left.textContent = tr(step.name, TRACE_RU[step.name]);
           const right = document.createElement("span");
           right.className = "mono tabular";
           right.style.fontSize = "0.86rem";
           right.style.color = step.tag.includes("400") ? "var(--accent-error-text)" : "var(--text-body)";
-          right.textContent = step.tag + " (" + step.ms + ")";
+          right.textContent = tr(step.tag, TRACE_RU[step.tag] ?? step.tag) + " (" + tr(step.ms, step.ms.replace("ms", "мс")) + ")";
           row.append(left, right);
           traceRows.appendChild(row);
         });
         document.querySelectorAll("[data-trace]").forEach((b) => {
           b.classList.toggle("is-active", b.dataset.trace === key);
         });
-        if (hasSelectedTrace) {
+        if (hasSelectedTrace && animate) {
           triggerAnim(traceRows, "is-swapping");
         }
         hasSelectedTrace = true;
@@ -1399,16 +1549,17 @@
       copyWfBtn.addEventListener("click", async () => {
         try {
           const res = await fetch("workflows/triage-inbound-leads-ai.json");
+          if (!res.ok) throw new Error("Workflow download failed");
           const txt = await res.text();
           await navigator.clipboard.writeText(txt);
-          copyWfBtn.textContent = "Copied workflow JSON";
+          copyWfBtn.textContent = tr("Copied workflow JSON", "JSON скопирован");
           copyWfBtn.classList.add("is-copied");
           setTimeout(() => {
-            copyWfBtn.textContent = "Copy full workflow JSON";
+            copyWfBtn.textContent = tr("Copy full workflow JSON", "Скопировать JSON");
             copyWfBtn.classList.remove("is-copied");
           }, 1400);
         } catch {
-          copyWfBtn.textContent = "Use download link in header";
+          copyWfBtn.textContent = tr("Use the download button beside this one", "Скачайте JSON соседней кнопкой");
         }
       });
 
@@ -1448,14 +1599,44 @@
       copyArtBtn.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(artCode.textContent);
-          copyArtBtn.textContent = "Copied";
+          copyArtBtn.textContent = tr("Copied", "Скопировано");
           copyArtBtn.classList.add("is-copied");
           setTimeout(() => {
-            copyArtBtn.textContent = "Copy file";
+            copyArtBtn.textContent = tr("Copy file", "Скопировать");
             copyArtBtn.classList.remove("is-copied");
           }, 1400);
         } catch {
-          copyArtBtn.textContent = "Copy failed";
+          copyArtBtn.textContent = tr("Copy failed", "Не удалось скопировать");
+        }
+      });
+
+      function setLanguage(next) {
+        demoFields.forEach((field) => {
+          if (field.el.value === field[language]) field.el.value = field[next];
+        });
+        language = next;
+        document.documentElement.lang = language;
+        localizedText.forEach(({ el, ru, en }) => { el.textContent = tr(en, ru); });
+        localizedLabels.forEach(({ el, ru, en }) => { el.setAttribute("aria-label", tr(en, ru)); });
+        languageToggle.textContent = tr("RU", "EN");
+        languageToggle.lang = tr("ru", "en");
+        languageToggle.setAttribute("aria-label", tr("Переключить на русский", "Switch to English"));
+        runValidator(false);
+        selectNode(selectedNode, false);
+        selectTrace(selectedTrace, false);
+      }
+
+      try {
+        if (localStorage.getItem("portfolio-language") === "en") setLanguage("en");
+      } catch {
+        // Language switching still works when storage is unavailable.
+      }
+      languageToggle.addEventListener("click", () => {
+        setLanguage(tr("ru", "en"));
+        try {
+          localStorage.setItem("portfolio-language", language);
+        } catch {
+          // Keep the selected language for the current page.
         }
       });
 
