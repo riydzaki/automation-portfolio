@@ -7,6 +7,10 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Иван | Автоматизация на n8n и Python" />
   <meta property="og:description" content="Настраиваю обработку заявок, пишу парсеры каталогов и Telegram-ботов. На сайте можно попробовать демо и посмотреть исходники." />
+  <meta property="og:image" content="https://riydzaki.github.io/n8n-py/assets/telegram-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Иван — автоматизация на n8n и Python. Заявки, парсеры и Telegram-боты." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%224%22%20fill%3D%22%230b0b0b%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M8%207h8a6%206%200%200%201%202%2011.7L23%2025h-5l-4.5-6H12v6H8V7zm4%204v4h4a2%202%200%200%200%200-4h-4z%22%2F%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2224%22%20r%3D%222.6%22%20fill%3D%22%239e0b0b%22%2F%3E%3C%2Fsvg%3E" />
   <style>
     :root {
@@ -743,6 +747,12 @@
       gap: 16px;
     }
 
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+
     footer a {
       color: var(--text-primary);
       font-weight: 600;
@@ -764,8 +774,30 @@
     #theme-toggle {
       width: 38px;
       padding: 0;
-      font-size: 1.2rem;
       line-height: 1;
+    }
+
+    #theme-toggle svg {
+      vertical-align: middle;
+    }
+
+    .theme-icon-sun,
+    html[data-theme="dark"] .theme-icon-moon {
+      display: none;
+    }
+
+    html[data-theme="dark"] .theme-icon-sun {
+      display: inline-block;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme]) .theme-icon-moon {
+        display: none;
+      }
+
+      html:not([data-theme]) .theme-icon-sun {
+        display: inline-block;
+      }
     }
 
     .services-grid {
@@ -777,7 +809,6 @@
     }
 
     .telegram-message {
-      display: grid;
       gap: 4px;
       width: fit-content;
       padding: 12px 16px;
@@ -785,6 +816,14 @@
       border: 1px solid var(--border-panel);
       border-radius: 12px 12px 12px 3px;
       overflow-wrap: anywhere;
+    }
+
+    .telegram-message:not([hidden]) {
+      display: grid;
+    }
+
+    .telegram-message-text {
+      white-space: pre-wrap;
     }
 
     .final-cta {
@@ -1038,7 +1077,15 @@
         <a href="#handoff" data-en="Handoff">Запуск</a>
       </nav>
       <div class="topbar-actions">
-        <button class="tab-btn" id="theme-toggle" type="button" aria-label="Сменить тему">☀</button>
+        <button class="tab-btn" id="theme-toggle" type="button" aria-label="Сменить тему">
+          <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42" />
+          </svg>
+          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z" />
+          </svg>
+        </button>
         <button class="tab-btn" id="language-toggle" type="button" lang="en" aria-label="Switch to English">EN</button>
         <a class="btn-primary" href="https://t.me/riydzakidev" target="_blank" rel="noopener noreferrer" data-en="Message on Telegram">Написать в Telegram</a>
       </div>
@@ -1088,6 +1135,7 @@
       <div class="container">
         <div class="section-head reveal">
           <h2 data-en="Services">Что делаю под ключ</h2>
+          <p class="section-lead" data-en="I estimate the cost after we discuss the scope and integrations.">Оценю стоимость по объёму задачи и нужным интеграциям.</p>
         </div>
         <div class="handoff-grid services-grid">
           <article class="handoff-col reveal">
@@ -1198,14 +1246,14 @@
             <div id="inspector-node-wrap" role="tabpanel">
               <pre class="code-block" id="inspector-code" style="max-height: 310px;"></pre>
               <div class="telegram-preview" id="telegram-preview" hidden>
-                <p class="mono" data-en="Telegram alert preview">Пример уведомления в Telegram</p>
-                <div class="telegram-message">
-                  <strong>HOT LEAD (missed_call_sms)</strong>
-                  <span data-en="Name: Alex Example">Имя: Алексей Примеров</span>
-                  <span data-en="Contact: demo-lead@example.com">Контакт: demo-lead@example.com</span>
-                  <span data-en="Intent: Request a quote">Цель: запросить смету</span>
-                  <span data-en="Summary: Wants to send website leads to CRM and Telegram.">Суть: нужно отправлять заявки с сайта в CRM и Telegram.</span>
-                  <span data-en="Draft reply: What CRM do you use?">Черновик ответа: какую CRM вы используете?</span>
+                <p class="mono" data-en="Telegram alert preview · local demo">Превью уведомления в Telegram · локальное демо</p>
+                <p id="telegram-invalid" hidden data-en="Invalid leads are blocked before they reach Telegram.">Заявка не прошла проверку и не попадёт в Telegram.</p>
+                <div class="telegram-message" id="telegram-message">
+                  <strong id="telegram-source"></strong>
+                  <span><span data-en="Name:">Имя:</span> <bdi id="telegram-name"></bdi></span>
+                  <span><span data-en="Contact:">Контакт:</span> <bdi id="telegram-contact"></bdi></span>
+                  <span><span data-en="Message:">Сообщение:</span> <bdi class="telegram-message-text" id="telegram-text"></bdi></span>
+                  <span id="telegram-draft" data-en="Example reply: What CRM do you use?">Пример ответа: какую CRM вы используете?</span>
                 </div>
               </div>
             </div>
@@ -1229,7 +1277,7 @@
       <div class="container">
         <div class="section-head reveal">
           <h2 data-en="Python scripts and n8n workflows">Исходники на Python и n8n</h2>
-          <p class="section-lead" data-en="Open a file to preview the code or download it.">Выберите файл, чтобы посмотреть код или скачать его целиком.</p>
+          <p class="section-lead" data-en="The preview shows an excerpt. Copy and Download use the full file.">В окне просмотра — фрагмент кода. Копирование и скачивание работают с полным файлом.</p>
         </div>
 
         <div class="code-split">
@@ -1308,7 +1356,11 @@
   <footer>
     <div class="container footer-inner">
       <span data-en="Ivan · n8n and Python automation">Иван · Автоматизация на n8n и Python</span>
-      <a href="#top" data-en="Back to top">Наверх</a>
+      <div class="footer-links">
+        <a href="https://github.com/riydzaki" target="_blank" rel="noopener noreferrer" data-en="GitHub profile">Профиль GitHub</a>
+        <a href="https://github.com/riydzaki/n8n-py" target="_blank" rel="noopener noreferrer" data-en="Repository and tests">Репозиторий и тесты</a>
+        <a href="#top" data-en="Back to top">Наверх</a>
+      </div>
     </div>
   </footer>
 
@@ -1326,7 +1378,6 @@
         const toLight = currentTheme() === "dark";
         const label = toLight ? tr("Switch to light theme", "Включить светлую тему")
                               : tr("Switch to dark theme", "Включить тёмную тему");
-        themeToggle.textContent = toLight ? "☀" : "☾";
         themeToggle.setAttribute("aria-label", label);
         themeToggle.title = label;
       }
@@ -1508,6 +1559,13 @@
       const valText = document.getElementById("val-banner-text");
       const valTag = document.getElementById("val-status-tag");
       const valOut = document.getElementById("val-output");
+      const telegramInvalid = document.getElementById("telegram-invalid");
+      const telegramMessage = document.getElementById("telegram-message");
+      const telegramSource = document.getElementById("telegram-source");
+      const telegramName = document.getElementById("telegram-name");
+      const telegramContact = document.getElementById("telegram-contact");
+      const telegramText = document.getElementById("telegram-text");
+      const telegramDraft = document.getElementById("telegram-draft");
       const demoFields = [nameIn, msgIn].map((el) => ({
         el, ru: el.defaultValue, en: el.dataset.demoEn
       }));
@@ -1535,7 +1593,14 @@
         }
 
         const isErr = errors.length > 0;
+        telegramInvalid.hidden = !isErr;
+        telegramMessage.hidden = isErr;
         if (!isErr) {
+          telegramSource.textContent = "HOT LEAD (" + body.source + ")";
+          telegramName.textContent = body.name.trim();
+          telegramContact.textContent = body.contact.trim();
+          telegramText.textContent = body.message.trim();
+          telegramDraft.hidden = body.message !== demoFields[1][language];
           valBanner.classList.remove("is-error");
           valText.textContent = tr("Valid payload. Ready for AI scoring.", "Данные прошли проверку и готовы к оценке в OpenAI.");
           valTag.textContent = "HTTP 200";
