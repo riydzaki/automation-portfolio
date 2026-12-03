@@ -4,28 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-en="Ivan | n8n automation and Python development">Иван | Автоматизация n8n и разработка на Python</title>
-  <link rel="icon" href="data:," />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Иван | Автоматизация на n8n и Python" />
+  <meta property="og:description" content="Настраиваю обработку заявок, пишу парсеры каталогов и Telegram-ботов. На сайте можно попробовать демо и посмотреть исходники." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%224%22%20fill%3D%22%230b0b0b%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M8%207h8a6%206%200%200%201%202%2011.7L23%2025h-5l-4.5-6H12v6H8V7zm4%204v4h4a2%202%200%200%200%200-4h-4z%22%2F%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2224%22%20r%3D%222.6%22%20fill%3D%22%239e0b0b%22%2F%3E%3C%2Fsvg%3E" />
   <style>
     :root {
       color-scheme: light dark;
-      --bg-canvas: light-dark(#f5f4f3, #0b0c10);
-      --bg-band: light-dark(#efedee, #101218);
-      --bg-surface: light-dark(#fffefe, #171a22);
-      --bg-elevated: light-dark(#e9e5e7, #202430);
-      --bg-code: light-dark(#f3f0f1, #0e1016);
-      --border-subtle: light-dark(#e1dadc, #272b38);
-      --border-panel: light-dark(#d7ced2, #303544);
-      --border-control: light-dark(#a69ba2, #464d61);
-      --accent-fill: light-dark(#b91733, #bf2040);
-      --accent-fill-hover: light-dark(#a2162e, #c82b49);
-      --accent-ink: #f7f8fa;
+      --bg-canvas: light-dark(#f5f5f5, #0b0b0b);
+      --bg-band: light-dark(#eeeeee, #101010);
+      --bg-surface: light-dark(#ffffff, #171717);
+      --bg-elevated: light-dark(#e7e7e7, #202020);
+      --bg-code: light-dark(#f1f1f1, #0e0e0e);
+      --border-subtle: light-dark(#dddddd, #292929);
+      --border-panel: light-dark(#d2d2d2, #323232);
+      --border-control: light-dark(#a0a0a0, #4a4a4a);
+      --accent-fill: #9e0b0b;
+      --accent-fill-hover: color-mix(in srgb, var(--accent-fill) 88%, white);
+      --accent-ink: #f8f8f8;
       --accent-border: var(--accent-fill);
-      --accent-error-text: light-dark(#a21c37, #f5a1b0);
-      --accent-surface: light-dark(#f8dce4, #30121c);
-      --text-primary: light-dark(#29232b, #e8ebf2);
-      --text-body: light-dark(#48434e, #cfd4e2);
-      --text-code: light-dark(#39313c, #d6dbe8);
-      --text-muted: light-dark(#635b66, #a9b0c2);
+      --accent-focus: light-dark(var(--accent-fill), color-mix(in srgb, var(--accent-fill) 64%, white));
+      --accent-error-text: light-dark(#98231c, #f5a398);
+      --accent-surface: light-dark(#f8e1de, #321914);
+      --accent-selected: color-mix(in srgb, var(--accent-fill) 58%, #171717);
+      --accent-selected-muted: #f0c9c4;
+      --text-primary: light-dark(#272727, #ebebeb);
+      --text-body: light-dark(#474747, #d4d4d4);
+      --text-code: light-dark(#353535, #dbdbdb);
+      --text-muted: light-dark(#606060, #b0b0b0);
       --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
       --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
       --font-mono: "Cascadia Code", "Segoe UI Mono", Consolas, ui-monospace, monospace;
@@ -49,6 +55,9 @@
 
     html {
       scroll-behavior: smooth;
+      accent-color: var(--accent-fill);
+      scrollbar-color: var(--border-control) var(--bg-canvas);
+      -webkit-tap-highlight-color: var(--accent-surface);
       scroll-padding-top: 76px;
       background: var(--bg-canvas);
       color: var(--text-body);
@@ -62,6 +71,11 @@
       line-height: 1.65;
       background: var(--bg-canvas);
       color: var(--text-body);
+    }
+
+    ::selection {
+      background: var(--accent-fill);
+      color: var(--accent-ink);
     }
 
     .skip-link {
@@ -115,7 +129,7 @@
     input:focus-visible,
     select:focus-visible,
     textarea:focus-visible {
-      outline: 2px solid var(--accent-border);
+      outline: 2px solid var(--accent-focus);
       outline-offset: 2px;
     }
 
@@ -147,6 +161,8 @@
       font-weight: 700;
       letter-spacing: 0.01em;
       white-space: nowrap;
+      transition: color 160ms var(--ease-enter);
+      text-underline-offset: 4px;
     }
 
     .site-id span {
@@ -165,11 +181,8 @@
       font-size: 0.96rem;
       font-weight: 600;
       white-space: nowrap;
-      transition: color 140ms var(--ease-out);
-    }
-
-    .nav-links a:hover {
-      color: var(--text-primary);
+      transition: color 160ms var(--ease-enter);
+      text-underline-offset: 4px;
     }
 
     .btn-primary,
@@ -189,32 +202,16 @@
       transition: background-color 150ms var(--ease-enter), border-color 150ms var(--ease-enter), transform 140ms var(--ease-enter);
     }
 
-    .btn-primary:hover,
-    .btn-secondary:hover,
-    .tab-btn:hover {
-      transform: translateY(-1px);
-    }
-
     .btn-primary {
       background: var(--accent-fill);
       color: var(--accent-ink);
       border: 1px solid var(--accent-border);
     }
 
-    .btn-primary:hover {
-      background: var(--accent-fill-hover);
-      border-color: var(--border-control);
-    }
-
     .btn-secondary {
       background: var(--bg-elevated);
       color: var(--text-primary);
       border: 1px solid var(--border-control);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--border-control);
-      background: var(--bg-elevated);
     }
 
     .btn-primary.is-copied,
@@ -229,8 +226,20 @@
     .btn-secondary:active,
     .step-btn:active,
     .tab-btn:active,
-    .ledger-link:active {
-      transform: scale(0.97);
+    .artifact-btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary:active {
+      background: var(--accent-fill-hover);
+    }
+
+    :is(.btn-secondary, .tab-btn, .step-btn, .artifact-btn):active {
+      box-shadow: inset 0 0 0 1px var(--accent-border);
+    }
+
+    button[aria-disabled="true"] {
+      cursor: progress;
     }
 
     /* Hero: Architectural offset split */
@@ -314,19 +323,16 @@
       text-decoration: none;
       color: var(--text-primary);
       border-bottom: 1px solid var(--border-subtle);
-      transition: background-color 140ms var(--ease-out);
+      transition: background-color 160ms var(--ease-enter), box-shadow 160ms var(--ease-enter);
+    }
+
+    .ledger-link:is(:focus-visible, :active) {
+      background: color-mix(in srgb, var(--bg-surface), var(--accent-fill) 24%);
+      box-shadow: inset 3px 0 var(--accent-fill);
     }
 
     .ledger-link:last-child {
       border-bottom: none;
-    }
-
-    .ledger-link:hover {
-      background: var(--bg-elevated);
-    }
-
-    .ledger-link:hover .ledger-meta {
-      transform: translateX(3px);
     }
 
     .ledger-name {
@@ -347,7 +353,6 @@
       padding: 2px 9px;
       border-radius: 4px;
       white-space: nowrap;
-      transition: transform 160ms var(--ease-enter);
     }
 
     /* Sections */
@@ -410,17 +415,6 @@
       transition: border-color 160ms var(--ease-enter), background-color 160ms var(--ease-enter), transform 160ms var(--ease-enter);
     }
 
-    .step-btn:hover {
-      border-color: var(--border-control);
-      background: var(--bg-elevated);
-      transform: translateY(-2px);
-    }
-
-    .step-btn.is-active {
-      border-color: var(--accent-border);
-      background: var(--accent-surface);
-    }
-
     .step-idx {
       display: block;
       font-family: var(--font-sans);
@@ -428,10 +422,6 @@
       font-weight: 600;
       color: var(--text-muted);
       margin-bottom: 4px;
-    }
-
-    .step-btn.is-active .step-idx {
-      color: var(--text-primary);
     }
 
     .step-title {
@@ -499,18 +489,6 @@
       transition: border-color 150ms var(--ease-enter), color 150ms var(--ease-enter), background-color 150ms var(--ease-enter), transform 140ms var(--ease-enter);
     }
 
-    .tab-btn:hover {
-      border-color: var(--border-control);
-      background: var(--bg-elevated);
-    }
-
-    .tab-btn.is-active {
-      color: var(--text-primary);
-      border-color: var(--accent-border);
-      background: var(--accent-surface);
-      font-weight: 600;
-    }
-
     /* Form inside validator */
     .form-grid {
       display: grid;
@@ -547,6 +525,7 @@
       font-family: var(--font-sans);
       font-size: 0.96rem;
       line-height: 1.5;
+      transition: border-color 160ms var(--ease-enter);
     }
 
     .field textarea {
@@ -654,17 +633,6 @@
       transition: border-color 160ms var(--ease-enter), background-color 160ms var(--ease-enter), transform 160ms var(--ease-enter);
     }
 
-    .artifact-btn:hover {
-      border-color: var(--border-control);
-      background: var(--bg-elevated);
-      transform: translateY(-2px);
-    }
-
-    .artifact-btn.is-active {
-      border-color: var(--accent-border);
-      background: var(--accent-surface);
-    }
-
     .artifact-file {
       display: block;
       font-family: var(--font-mono);
@@ -693,6 +661,30 @@
       border: 1px solid var(--border-subtle);
       padding: 2px 9px;
       border-radius: 4px;
+    }
+
+    .step-btn.is-active,
+    .tab-btn.is-active,
+    .artifact-btn.is-active {
+      border-color: var(--accent-border);
+      background: var(--accent-selected);
+      color: var(--accent-ink);
+    }
+
+    .step-btn.is-active .step-title,
+    .artifact-btn.is-active .artifact-file {
+      color: var(--accent-ink);
+    }
+
+    .step-btn.is-active .step-idx,
+    .artifact-btn.is-active .artifact-why,
+    .artifact-btn.is-active .artifact-check {
+      color: var(--accent-selected-muted);
+    }
+
+    .artifact-btn.is-active .artifact-check {
+      border-color: var(--accent-border);
+      background: transparent;
     }
 
     /* Section 3: Handoff two-column notes (no repeated table) */
@@ -755,10 +747,7 @@
       color: var(--text-primary);
       font-weight: 600;
       text-decoration: none;
-    }
-
-    footer a:hover {
-      color: var(--accent-border);
+      text-underline-offset: 4px;
     }
 
     .artifact-file,
@@ -805,6 +794,15 @@
       justify-content: space-between;
       gap: 12px;
       margin-top: 16px;
+    }
+
+    .final-cta-contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
     }
 
     .final-cta p {
@@ -922,7 +920,7 @@
     }
 
     .hero-rise {
-      animation: riseIn 360ms var(--ease-enter) var(--delay, 0ms) both;
+      animation: riseIn 360ms var(--ease-enter) var(--delay, 0ms) backwards;
     }
 
     .is-swapping {
@@ -935,30 +933,73 @@
 
     .has-motion .reveal {
       opacity: 0.92;
-      transform: translateY(10px);
-      transition: opacity 340ms var(--ease-enter) var(--delay, 0ms), transform 340ms var(--ease-enter) var(--delay, 0ms), border-color 160ms var(--ease-enter), background-color 160ms var(--ease-enter);
+      translate: 0 10px;
+      transition: opacity 340ms var(--ease-enter) var(--delay, 0ms),
+        translate 340ms var(--ease-enter) var(--delay, 0ms),
+        background-color 160ms var(--ease-enter),
+        border-color 160ms var(--ease-enter),
+        color 160ms var(--ease-enter),
+        transform 140ms var(--ease-enter);
     }
 
     .has-motion .reveal.is-visible {
       opacity: 1;
-      transform: translateY(0);
+      translate: 0 0;
     }
 
-    .has-motion .step-btn.reveal.is-visible:hover,
-    .has-motion .artifact-btn.reveal.is-visible:hover {
-      transform: translateY(-2px);
+    @media (any-hover: hover) and (any-pointer: fine) {
+      .site-id:hover,
+      .nav-links a:hover,
+      footer a:hover {
+        color: var(--text-primary);
+        text-decoration: underline;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-fill-hover);
+        border-color: var(--accent-fill-hover);
+      }
+
+      .btn-secondary:hover,
+      .tab-btn:hover,
+      .step-btn:hover,
+      .artifact-btn:hover {
+        border-color: var(--accent-border);
+        background: color-mix(in srgb, var(--bg-elevated), var(--accent-fill) 26%);
+      }
+
+      .step-btn.is-active:hover,
+      .tab-btn.is-active:hover,
+      .artifact-btn.is-active:hover {
+        border-color: var(--accent-fill-hover);
+        background: color-mix(in srgb, var(--accent-selected), var(--accent-fill-hover) 52%);
+      }
+
+      .btn-secondary.is-copied:hover,
+      .tab-btn.is-copied:hover {
+        border-color: var(--accent-fill-hover);
+        background: color-mix(in srgb, var(--accent-surface), var(--accent-fill) 20%);
+      }
+
+      .ledger-link:hover {
+        background: color-mix(in srgb, var(--bg-surface), var(--accent-fill) 24%);
+        box-shadow: inset 3px 0 var(--accent-fill);
+      }
+
+      .ledger-link:hover .ledger-name {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .field input:hover,
+      .field select:hover,
+      .field textarea:hover {
+        border-color: color-mix(in srgb, var(--border-control), var(--accent-border) 45%);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      :root[data-theme="light"] {
-      color-scheme: light;
-    }
-
-    :root[data-theme="dark"] {
-      color-scheme: dark;
-    }
-
-    *, *::before, *::after {
+      *, *::before, *::after {
         animation: none !important;
         transition: none !important;
         scroll-behavior: auto !important;
@@ -966,7 +1007,7 @@
 
       .has-motion .reveal {
         opacity: 1 !important;
-        transform: none !important;
+        translate: none !important;
       }
     }
   </style>
@@ -1034,8 +1075,8 @@
               <span class="ledger-name">playwright_booking_bot.py</span>
               <span class="ledger-meta" data-en="2 unit tests pass">2 автотеста пройдены</span>
             </a>
-            <a class="ledger-link hero-rise" style="--delay: 275ms;" href="#code" data-jump-artifact="backtest">
-              <span class="ledger-name">strategy_backtest_engine.py</span>
+            <a class="ledger-link hero-rise" style="--delay: 275ms;" href="#code" data-jump-artifact="catalog">
+              <span class="ledger-name">catalog_parser.py</span>
               <span class="ledger-meta" data-en="1 unit test passes">1 автотест пройден</span>
             </a>
           </div>
@@ -1199,10 +1240,10 @@
               <span class="artifact-why" data-en="Each account has its own browser session, proxy settings and saved sign-in state. The bot waits before retrying after an error.">Для каждого аккаунта бот запускает отдельную сессию со своими настройками прокси и сохранённым входом. При сбое ждёт и пробует снова.</span>
               <span class="artifact-check" data-en="Verified: 2 unit tests pass">Пройдены 2 автотеста</span>
             </button>
-            <button class="artifact-btn reveal" style="--delay: 55ms;" type="button" role="tab" aria-selected="false" data-artifact="backtest">
-              <strong data-en="Strategy backtester">Проверка стратегии на истории</strong>
-              <span class="artifact-file">demos/strategy_backtest_engine.py</span>
-              <span class="artifact-why" data-en="Replays historical price or odds ticks sequentially with capped fractional Kelly sizing and tracks peak-to-trough drawdown.">Проверяет стратегию на истории цен или коэффициентов. Ограничивает размер ставки по дробному критерию Келли и считает просадку.</span>
+            <button class="artifact-btn reveal" style="--delay: 55ms;" type="button" role="tab" aria-selected="false" data-artifact="catalog">
+              <strong data-en="Catalog parser">Парсер каталога</strong>
+              <span class="artifact-file">demos/catalog_parser.py</span>
+              <span class="artifact-why" data-en="Reads product names, SKUs, prices and availability from JSON-LD in a saved catalog page and exports them to CSV.">Читает названия, артикулы, цены и наличие из JSON-LD сохранённой страницы каталога и выгружает их в CSV.</span>
               <span class="artifact-check" data-en="Verified: 1 unit test passes">Пройден 1 автотест</span>
             </button>
             <button class="artifact-btn reveal" style="--delay: 110ms;" type="button" role="tab" aria-selected="false" data-artifact="err">
@@ -1249,13 +1290,16 @@
             <p data-en="A clean JSON export, source files, automated tests and a short setup guide.">Чистый экспорт JSON, исходники, автотесты и короткую инструкцию по запуску.</p>
             <ul>
               <li data-en="The demo shows what happens on the HTTP 200 and HTTP 400 paths.">В демо можно посмотреть, как сценарий отвечает на корректную и ошибочную заявку (HTTP 200 и HTTP 400).</li>
-              <li data-en="Python tests cover retries, proxy settings and drawdown.">Тесты на Python проверяют повторные попытки, настройки прокси и расчёт просадки.</li>
+              <li data-en="Python tests cover retries, proxy settings and product data extraction.">Тесты на Python проверяют повторные попытки, настройки прокси и извлечение данных о товарах.</li>
             </ul>
           </div>
         </div>
         <div class="handoff-col final-cta reveal">
           <p data-en="Tell me what you do by hand and what should happen automatically. I’ll estimate the time and cost.">Напишите, что сейчас делаете вручную и какой результат нужен. Прикину срок и бюджет.</p>
-          <a class="btn-primary" href="https://t.me/riydzakidev" target="_blank" rel="noopener noreferrer" data-en="Message on Telegram">Написать в Telegram</a>
+          <div class="final-cta-contact">
+            <a class="btn-primary" href="https://t.me/riydzakidev" target="_blank" rel="noopener noreferrer" data-en="Message on Telegram">Написать в Telegram</a>
+            <span>@riydzakidev</span>
+          </div>
         </div>
       </div>
     </section>
@@ -1415,11 +1459,11 @@
           dl: "playwright_booking_bot.py",
           code: `def build_context_options(session: AccountSession) -> dict[str, object]:\n    options = {"viewport": {"width": 1366, "height": 768}, "ignore_https_errors": False}\n    if session.storage_state_path.exists():\n        options["storage_state"] = str(session.storage_state_path)\n    if session.proxy_url:\n        options["proxy"] = {"server": session.proxy_url}\n    return options\n\nasync def run_with_retries(session, action, notify=None, base_delay_sec=1.5):\n    last_error = None\n    for attempt in range(1, session.max_retries + 1):\n        try:\n            slot = await action(session)\n            if slot is None:\n                return SlotCheckResult(session.account_id, None, False, attempt)\n            if notify is not None:\n                await notify(f"[{session.account_id}] Booked slot: {slot}")\n            return SlotCheckResult(session.account_id, slot, True, attempt)\n        except Exception as exc:\n            last_error = str(exc)\n            if attempt < session.max_retries:\n                await asyncio.sleep(base_delay_sec * (2 ** (attempt - 1)))\n    return SlotCheckResult(session.account_id, None, False, session.max_retries, error=last_error)`
         },
-        backtest: {
-          title: "demos/strategy_backtest_engine.py",
-          href: "demos/strategy_backtest_engine.py",
-          dl: "strategy_backtest_engine.py",
-          code: `def compute_fractional_kelly_stake(\n    bankroll: float,\n    implied_fair_odds: float,\n    offered_odds: float,\n    kelly_fraction: float,\n    max_stake_pct: float,\n) -> float:\n    if bankroll <= 0 or implied_fair_odds <= 1.0 or offered_odds <= 1.0:\n        return 0.0\n    fair_prob = 1.0 / implied_fair_odds\n    b = offered_odds - 1.0\n    full_kelly = (fair_prob * offered_odds - 1.0) / b\n    if full_kelly <= 0:\n        return 0.0\n    capped_pct = min(full_kelly * kelly_fraction, max_stake_pct)\n    return round(bankroll * capped_pct, 2)`
+        catalog: {
+          title: "demos/catalog_parser.py",
+          href: "demos/catalog_parser.py",
+          dl: "catalog_parser.py",
+          code: 'def extract_products(html: str) -> list[dict[str, str]]:\n    parser = ProductMarkup()\n    parser.feed(html)\n    parser.close()\n    rows = []\n    for product in product_nodes(parser.documents):\n        offers = product.get("offers")\n        if isinstance(offers, list):\n            offers = next((offer for offer in offers if isinstance(offer, dict)), {})\n        offer = offers if isinstance(offers, dict) else {}\n        values = (\n            product.get("name"),\n            product.get("sku"),\n            offer.get("price", offer.get("lowPrice")),\n            offer.get("priceCurrency"),\n            offer.get("availability"),\n            product.get("url") or offer.get("url"),\n        )\n        rows.append({\n            field: str(value) if type(value) in (str, int, float) else ""\n            for field, value in zip(FIELDS, values)\n        })\n    return rows\n'
         },
         err: {
           title: "workflows/notify-telegram-on-error.json",
