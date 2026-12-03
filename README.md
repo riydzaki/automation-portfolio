@@ -1,6 +1,6 @@
 # n8n Workflows and Python Automation Portfolio
 
-[Open the portfolio](https://riydzaki.github.io/automation-portfolio/) and try the lead validator in Russian or English. The demo shows the HTTP 200 and HTTP 400 paths and previews the Telegram message.
+[Open the portfolio](https://riydzaki.github.io/n8n-py/) and try the lead validator in Russian or English. The demo shows the HTTP 200 and HTTP 400 paths and previews the Telegram message.
 
 ## Included Files
 
